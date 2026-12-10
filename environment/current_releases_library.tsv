@@ -1,0 +1,12 @@
+package	version	repository	branch	commit	modification
+limma	4.0.0	https://github.com/bioc/limma	RELEASE_3_24	0f051e3b1e04efb7afe85fafac809ebc13ffb590	none
+MSstatsConvert	1.24.0	https://github.com/bioc/MSstatsConvert	RELEASE_3_24	4e1cedc590590c46cfe0499024ac3a003faca23c	none
+MSstats	4.22.0	https://github.com/bioc/MSstats	RELEASE_3_24	6d4e89ece900cbc8cccc70801b230e95ae08d8f0	none
+MSstatsTMT	2.22.0	https://github.com/bioc/MSstatsTMT	RELEASE_3_24	f19cc088e979b3b8d4b657de60778f9266055466	none
+MSstatsPTM	2.16.0	https://github.com/bioc/MSstatsPTM	RELEASE_3_24	471d0d45a7e810bba68d2318958ddd369db17d10	none
+msqrob2	1.22.0	https://github.com/bioc/msqrob2	RELEASE_3_24	f9a7080c52be6d47b47b2bfa7654eb9938627750	none
+matter	2.16.0	https://github.com/bioc/matter	RELEASE_3_24	dfac49a9dc8ce3d242c094ac2e7d694a142e7b01	DESCRIPTION: R (>= 4.4) lowered to R (>= 4.3)
+data.table	1.18.99	https://github.com/Rdatatable/data.table	master	a029cc20103e1532d740e91faaec1831e9ad5a2a	development version, needed by MSstats 4.22.0
+irlba	2.4.1	CRAN	-	-	none (dependency of matter)
+prolfqua	1.9.5	https://github.com/wolski/prolfqua	main	303a490a478aa8c985b66d6af8160b60af19783e	DESCRIPTION: R requirement lowered to R (>= 4.3); base operator %||% of R 4.4 added (the model-first test was also checked against an unmodified installation)
+prophosqua	0.3.0	https://github.com/prolfqua/prophosqua	main	9a5d640489f16c5df7c2b96c8e4cb89ea364a0c9	not installed: its function .test_diff_diff() copied in real_data/review19_prolfqua_functions.R (MIT licence)
