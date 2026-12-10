@@ -2,9 +2,6 @@
 
 Scripts and reproduction guide of the article
 
-> Salhi Z, *et al.*, Giai Gianetto Q. DiffPTM: Error Control and Power When Correcting Post-Translational
-> Modification Changes for Protein Abundance. Submitted to the *Journal of Proteome Research* (2026).
-
 The R package itself is at https://github.com/Jacky11/DiffPTM. Every result of the article was obtained with its
 release **v0.1.0**. The simulation scripts of the main benchmark are part of the package, in its folder
 `inst/benchmark`. This repository holds the other scripts: the additional simulations, the analyses of the
@@ -145,6 +142,3 @@ The scripts are distributed under the GNU General Public License v3, like the Di
 The functions copied from prolfqua and prophosqua keep their MIT licence, stated in the files that contain them.
 The data in `data/` are derived from the Atg16l1 study (CC BY 4.0) and from simulations.
 
-## Citation
-
-Please cite the article, and the package release used (`CITATION.cff`).
