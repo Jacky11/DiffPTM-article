@@ -11,7 +11,7 @@
 #   default analyses: per_site, consensus, unpaired, unpaired_complete_pairs, msqrob2PTM (tag "main"); the slower analyses
 #   (MSstatsPTM, prophosqua_model_first, prophosqua_correct_first) can be run under another tag.
 # Results: results/yeast/holdout_<tag>/<split>.rds (an interrupted run resumes; the attribute "levels" of each file gives the calls at the nominal levels 1, 2, 5, 10 and 20 %) and results/yeast/yeast_per_split_<tag>.tsv.
-# The splits are those of scripts/review29_levels_yeast.R (same seed).
+# The splits are those of scripts/levels_yeast.R (same seed).
 args <- commandArgs(TRUE); pkg <- args[1]; lib <- args[2]; cores <- if (length(args) > 2) as.integer(args[3]) else 2
 which_arms <- if (length(args) > 3 && nzchar(args[4])) strsplit(args[4], ",")[[1]] else c("per_site", "consensus", "unpaired", "unpaired_complete_pairs", "msqrob2PTM")
 tag <- if (length(args) > 4 && nzchar(args[5])) args[5] else "main"; hd <- paste0("holdout_", tag)
@@ -61,7 +61,7 @@ one <- function(j) {
 }
 cl <- parallel::makeCluster(cores)
 parallel::clusterCall(cl, function(d, lib) { .libPaths(c(lib, .libPaths())); suppressMessages(devtools::load_all(d, quiet = TRUE)); data.table::setDTthreads(1)
-  source("scripts/prophosqua_functions.R"); source("scripts/yeast_functions.R")
+  source("scripts/prophosqua_functions.R"); source("scripts/yeast_functions.R"); if (file.exists("scripts/two_variance_functions.R")) source("scripts/two_variance_functions.R")
   ann0 <<- read_annotation("data_yeast/annotation.tsv")
   x0 <<- new_ptm_experiment(import_protein("data_yeast/protein.tsv", "Generic"), import_ptm("data_yeast/ptm.tsv", "Generic"), annotation = list(protein = ann0, ptm = ann0)); NULL }, pkg, lib)
 parallel::clusterExport(cl, c("out", "which_arms", "hd", "deadline"), envir = environment())

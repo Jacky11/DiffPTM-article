@@ -1,4 +1,4 @@
-# Refit the single-model versions on Atg16l1 (fraction-specific mixture effects in the stacked usage model; review 4:
+# Refit the single-model versions on Atg16l1 (fraction-specific mixture effects in the stacked usage model;
 # default consensus pairing on complete pairs, previous all-observation fit kept as limma_allobs) and update
 # results/real/atg16l1_results.rds.
 suppressPackageStartupMessages(library(data.table))

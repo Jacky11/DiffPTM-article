@@ -39,13 +39,16 @@ yeast_arms <- function(x, contrasts, which = c("per_site", "consensus", "unpaire
     per_site = function() L(blocking = "fixed"),
     consensus = function() L(blocking = "random"),
     unpaired_complete_pairs = function() L(pair_by_sample = FALSE),
+    unpaired_corrected = function() L(blocking = "none_corrected"),   # unpaired model with degrees of freedom corrected for each site
     unpaired = function() L(pair_by_sample = FALSE, complete_pairs = FALSE),
     msqrob2PTM = function() q(method_msqrob2ptm(x, contrasts, analyses = "ptm_DPU")),
     MSstatsPTM = function() q(method_msstatsptm(x, contrasts, analyses = "ptm_DPU")),
     MSstatsPTM_blocks = function() msstatsptm_blocks(x, contrasts),
     prophosqua_model_first = function() q(prophosqua_test_diff(q(prolfqua_dea(x$ptm$intensity, groups_of(x, "ptm"), contrasts)), q(prolfqua_dea(x$protein$intensity, groups_of(x, "protein"), contrasts)),
                                                                stats::setNames(x$ptm$meta$matched_protein, x$ptm$meta$feature_id), "moderated")),
-    prophosqua_correct_first = function() q(prophosqua_cf(x, contrasts, "imputed")))
+    prophosqua_correct_first = function() q(prophosqua_cf(x, contrasts, "imputed")),
+    two_variances_welch = function() two_variance_unpaired(x, contrasts, "welch"),   # two_variance_functions.R
+    two_variances_min = function() two_variance_unpaired(x, contrasts, "min"))
   unknown <- setdiff(which, names(arms)); if (length(unknown)) stop("unknown analysis: ", paste(unknown, collapse = ", "))
   arms[which]
 }

@@ -11,7 +11,7 @@
 #   minutes: optional time budget. No new test set is started after it, and the next run resumes.
 #   default analyses: per_site, consensus, unpaired, unpaired_complete_pairs (tag "main"); kinds: six,three,null
 # Results: results/motrpac/models_<tag>/<test set>.rds (an interrupted run resumes; the attribute "levels" of each file gives the calls at the nominal levels 1, 2, 5, 10 and 20 %) and results/motrpac/motrpac_models_per_test_<tag>.tsv.
-# The test sets are those of scripts/review29_levels_motrpac.R (same seed).
+# The test sets are those of scripts/levels_motrpac.R (same seed).
 args <- commandArgs(TRUE); pkg <- args[1]; lib <- args[2]; cores <- if (length(args) > 2) as.integer(args[3]) else 2
 which_arms <- if (length(args) > 3 && nzchar(args[4])) strsplit(args[4], ",")[[1]] else c("per_site", "consensus", "unpaired", "unpaired_complete_pairs")
 tag <- if (length(args) > 4 && nzchar(args[5])) args[5] else "main"; out <- file.path("results/motrpac", paste0("models_", tag)); dir.create(out, recursive = TRUE, showWarnings = FALSE)
@@ -72,7 +72,7 @@ one <- function(j) {
 }
 cl <- parallel::makeCluster(cores)
 parallel::clusterCall(cl, function(d, lib) { .libPaths(c(lib, .libPaths())); suppressMessages(devtools::load_all(d, quiet = TRUE)); data.table::setDTthreads(1)
-  source("scripts/prophosqua_functions.R"); source("scripts/yeast_functions.R"); NULL }, pkg, lib)
+  source("scripts/prophosqua_functions.R"); source("scripts/yeast_functions.R"); if (file.exists("scripts/two_variance_functions.R")) source("scripts/two_variance_functions.R"); NULL }, pkg, lib)
 parallel::clusterExport(cl, c("out", "which_arms", "grp", "deadline"), envir = environment())
 parallel::clusterEvalQ(cl, { for (f in c("prolfqua_dea", "prophosqua_test_diff", "prolfqua_long", "prolfqua_lfqdata", "prolfqua_contrasts", "prophosqua_cf_fit", "prolfqua_impute_proteins", "prophosqua_cf", "yeast_arms", "run_arm", "usage_estimate", "msstatsptm_blocks")) assign(f, get(f), globalenv()); NULL })
 R <- data.table::rbindlist(parallel::parLapplyLB(cl, split(jobs, seq_len(nrow(jobs))), one, chunk.size = 1), fill = TRUE); parallel::stopCluster(cl)
