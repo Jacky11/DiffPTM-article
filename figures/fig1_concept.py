@@ -1,8 +1,9 @@
-# Figure 1: what the usage test asks (A), the same estimate with different calls on the Atg16l1 data (B) and a compensated
+# Figure 1: what the usage test asks (A), the same estimate with different significant sites on the Atg16l1 data (B) and a compensated
 # site (C). Panel A is a drawing. Panels B and C read the output of 2_real_data/atg16l1_seven_analyses.R:
 #   atg16l1_seven_analyses.tsv.gz  the common sites of the contrast cKO vs WT at late infection, seven analyses,
 #                                  Benjamini-Hochberg adjustment over these sites
 #   atg16l1_suco_t849.tsv          site and protein values of Suco T849 in the eight channels of the two groups
+# In panel A the reference (group 2) is on the left, as WT is in panel C: every change is group 1 minus group 2.
 # Usage: python3 fig1_concept.py <folder results/atg16l1> <output folder>
 import sys
 import numpy as np
@@ -39,11 +40,11 @@ examples = [
 ]
 x0, w, gap = 0.04, 0.13, 0.025
 for k, (title, prot, site, deltas, delta, note) in enumerate(examples):
-    ax = fig.add_axes([x0 + k * (w + gap), ya(0.45), w, 0.38 * (1 - TOP)])
+    ax = fig.add_axes([x0 + k * (w + gap), ya(0.47), w, 0.36 * (1 - TOP)])
     ax.plot([0, 1], prot, "-o", color=prot_col, lw=1.6, ms=4)
     ax.plot([0, 1], site, "-o", color=site_col, lw=1.6, ms=4)
     ax.set_xlim(-0.35, 1.45); ax.set_ylim(16.2, 21.8)
-    ax.set_xticks([0, 1]); ax.set_xticklabels(["group 2", "group 1"], fontsize=S)
+    ax.set_xticks([0, 1]); ax.set_xticklabels(["group 2\n(reference)", "group 1"], fontsize=S - 0.3, linespacing=0.95)
     ax.set_yticks([]); ax.tick_params(length=0, pad=2)
     for s in ("top", "right", "left"): ax.spines[s].set_visible(False)
     ax.spines["bottom"].set_color(light)
@@ -53,10 +54,10 @@ for k, (title, prot, site, deltas, delta, note) in enumerate(examples):
         ax.text(1.1, prot[1], "protein", color=prot_col, fontsize=S, va="center")
         ax.text(1.1, site[1], "site", color=site_col, fontsize=S, va="center")
     cx = x0 + k * (w + gap) + w / 2
-    fig.text(cx, ya(0.335), deltas, ha="center", fontsize=B, color=ink)
-    fig.text(cx, ya(0.255), delta, ha="center", fontsize=B + 1, color=ink, fontweight="bold")
-    fig.text(cx, ya(0.235), note, ha="center", va="top", fontsize=S, color=grey, linespacing=1.15)
-fig.text(0.04, ya(0.03), "Usage change (Eq. 2): $\\delta = \\Delta^S - \\Delta^P$,\nsite minus protein change (log2), group 1 minus group 2",
+    fig.text(cx, ya(0.305), deltas, ha="center", fontsize=B, color=ink)
+    fig.text(cx, ya(0.235), delta, ha="center", fontsize=B + 1, color=ink, fontweight="bold")
+    fig.text(cx, ya(0.215), note, ha="center", va="top", fontsize=S, color=grey, linespacing=1.15)
+fig.text(0.04, ya(0.02), "Usage change (Eq. 2): $\\delta = \\Delta^S - \\Delta^P$, site minus protein change (log2).\nEvery change is group 1 minus group 2 (in B and C, cKO minus WT).",
          fontsize=B, color=ink, va="bottom", linespacing=1.25)
 
 # ---- A, right: the three approaches, one distinguishing step and one pairing convention each ------------------------------------
@@ -103,7 +104,7 @@ for k, m in enumerate(["MSstatsPTM", "msqrob2PTM"]):
     ax.set_xlabel("per-site model: usage log2 FC, cKO − WT", fontsize=7); ax.set_ylabel(f"{NAME[m]}: usage log2 FC, cKO − WT", fontsize=7)
     ax.set_title(f"{NAME[m]} vs per-site model", fontsize=T, fontweight="bold", pad=5)
     n = d.g.value_counts()
-    ax.text(0.03, 0.975, f"Pearson R = {np.corrcoef(d.x, d.y)[0, 1]:.3f}, {len(d):,} sites\ncalled at 5% FDR by", transform=ax.transAxes, fontsize=6.4,
+    ax.text(0.03, 0.975, f"Pearson R = {np.corrcoef(d.x, d.y)[0, 1]:.3f}, {len(d):,} sites\nsignificant at 5% FDR in", transform=ax.transAxes, fontsize=6.4,
             color=ink, va="top", ha="left", linespacing=1.2)
     for i, (g, lab) in enumerate([("both", "both analyses"), ("per-site model only", "the per-site model only"), ("other analysis only", f"{NAME[m]} only")]):
         yy = 0.975 - 0.128 - i * 0.054
@@ -111,24 +112,38 @@ for k, m in enumerate(["MSstatsPTM", "msqrob2PTM"]):
         ax.text(0.085, yy, f"{lab}: {n.get(g, 0):,}", transform=ax.transAxes, fontsize=6.4, color=ink, va="top", ha="left")
     print(m, len(d), n.to_dict(), "calls", int(d.a.sum()), int(d.b.sum()))
 # ---- C: a compensated site ----------------------------------------------------------------------------------------------------
+# Values are centred on the WT mean of their own TMT mixture, as the mixture term of the models does; filled symbols are the
+# channels of mixture 1 and open symbols those of mixture 2. The changes written under the title are those of the per-site model.
 sc = pd.read_csv(f"{res}/atg16l1_suco_t849.tsv", sep="\t")
 sc["usage"] = sc["site"] - sc["protein"]
+one = L[(L.feature_id == "Q8C341_T849") & (L.analysis == "per_site")].iloc[0]
+gm = sc.groupby("condition")[["site", "protein", "usage"]].mean(); dS, dP = (gm.loc["KO_Late"] - gm.loc["WT_Late"])[["site", "protein"]]
+npair = sc.dropna(subset=["site", "protein"]).groupby("condition").size()
+print("Suco T849: site %.2f protein %.2f usage %.2f adjusted p %.4f pairs %s" % (dS, dP, one.log2FC, one.adj_pvalue, dict(npair)))
 fig.text(0.71, 0.475, "C", fontsize=12, fontweight="bold", va="top")
 fig.text(0.745, 0.468, "Suco T849, a compensated site", fontsize=8, fontweight="bold", va="top", ha="left")
+fig.text(0.745, 0.44, "$\\Delta^S$ = %.2f, $\\Delta^P$ = %.2f, $\\delta$ = %s%.2f\nadjusted p = %.4f, %d + %d complete pairs" % (dS, dP, "\u2212" if one.log2FC < 0 else "", abs(one.log2FC), one.adj_pvalue, npair["KO_Late"], npair["WT_Late"]),
+         fontsize=6.6, color=ink, va="top", ha="left", linespacing=1.3)
 for k, v in enumerate(["site", "protein", "usage"]):
-    ax = fig.add_axes([0.785 + k * 0.072, 0.105, 0.062, 0.29])
-    ref = sc.loc[sc.condition == "WT_Late", v].mean()
+    ax = fig.add_axes([0.785 + k * 0.072, 0.125, 0.062, 0.235])
+    ref = sc[sc.condition == "WT_Late"].groupby("mixture")[v].mean()
     for i, g in enumerate(["WT_Late", "KO_Late"]):
-        y = sc.loc[sc.condition == g, v].values - ref
-        ax.scatter(i + np.linspace(-0.09, 0.09, len(y)), y, s=11, color=ink, linewidths=0, zorder=3)
-        ax.plot([i - 0.22, i + 0.22], [y.mean()] * 2, color="#0b3d7a", linewidth=1.4, zorder=4)
+        d = sc[sc.condition == g]; y = d[v].values - ref.loc[d.mixture].values; xx = i + np.linspace(-0.12, 0.12, len(y))
+        for m, fc in ((1, ink), (2, "white")):
+            sel = d.mixture.values == m
+            ax.scatter(xx[sel], y[sel], s=13, facecolor=fc, edgecolor=ink, linewidths=0.7, zorder=3)
+        ax.plot([i - 0.24, i + 0.24], [y.mean()] * 2, color="#0b3d7a", linewidth=1.4, zorder=4)
     ax.axhline(0, color="#c8c8c8", linewidth=0.8, zorder=1)
     ax.set_xlim(-0.6, 1.6); ax.set_ylim(-1.1, 1.0); ax.set_xticks([0, 1]); ax.set_xticklabels(["WT", "cKO"], fontsize=6.5)
     ax.set_yticks([-1, -0.5, 0, 0.5]); ax.grid(color=GRID, linewidth=0.6); ax.tick_params(length=0, colors="#404040", labelsize=6.5)
     if k: ax.set_yticklabels([])
-    else: ax.set_ylabel("log2 value relative to the WT mean", fontsize=7)
-    for s in ax.spines.values(): s.set_visible(False)
+    else: ax.set_ylabel("log2 value minus the WT mean\nof the same TMT mixture", fontsize=6.6, linespacing=1.0)
+    for s_ in ax.spines.values(): s_.set_visible(False)
     ax.set_title(v, fontsize=7.5, fontweight="bold", pad=3)
-fig.text(0.875, 0.045, "late infection, four channels per group", fontsize=6.8, ha="center", color="#404040")
+lx = fig.add_axes([0.745, 0.012, 0.25, 0.07]); lx.axis("off"); lx.set_xlim(0, 1); lx.set_ylim(0, 1)
+lx.scatter([0.03], [0.78], s=13, facecolor=ink, edgecolor=ink, linewidths=0.7); lx.text(0.07, 0.78, "mixture 1", fontsize=6.4, va="center", color="#404040")
+lx.scatter([0.36], [0.78], s=13, facecolor="white", edgecolor=ink, linewidths=0.7); lx.text(0.40, 0.78, "mixture 2", fontsize=6.4, va="center", color="#404040")
+lx.plot([0.67, 0.74], [0.78, 0.78], color="#0b3d7a", linewidth=1.4); lx.text(0.77, 0.78, "mean", fontsize=6.4, va="center", color="#404040")
+lx.text(0.0, 0.2, "late infection, WT is the reference (group 2)", fontsize=6.4, va="center", color="#404040")
 fig.savefig(f"{out}/Figure1_concept.pdf", dpi=450)
 fig.savefig(f"{out}/Figure1_concept.png", dpi=300, facecolor="white")

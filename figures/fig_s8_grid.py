@@ -1,7 +1,7 @@
 """Figure S8: the six steps of the DiffPTM interface in a 2 x 3 grid.
 Usage: python3 fig_s8_grid.py <screenshot folder from shots.py> <output png>
 Each screenshot (2880 px wide) is scaled to half width. Long pages are cut
-at the height of the longest screenshot of their row (3130 px for rows 2 and 3)."""
+at 2420 px in row 1 and 3130 px in rows 2 and 3."""
 import sys
 from PIL import Image, ImageDraw, ImageFont
 
@@ -14,7 +14,7 @@ except OSError:
 rows = [[("S1_import", "1. Import"), ("S2_design", "2. Design")],
         [("S3_processing", "3. Processing and quality control"), ("S4_statistics", "4. Statistics (three model forms side by side)")],
         [("S5_results", "5. Results"), ("S6_download", "6. Download")]]
-cut = [2018, 3130, 3130]           # native height kept in each row
+cut = [2420, 3130, 3130]           # native height kept in each row
 CW, GAP, TITLE = 1440, 60, 70
 
 cells = []

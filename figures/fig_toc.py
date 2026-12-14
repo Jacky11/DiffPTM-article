@@ -1,7 +1,8 @@
 # Table of Contents graphic for the Journal of Proteome Research (3.25 x 1.75 in), redrawn in Python from fig_toc.R.
 # Left: the three approaches give one estimate of the usage change. Right: the expected variance estimate relative to the
 # true variance (1/lambda^2 of Eq. 9) against the effective site-protein correlation, with the range of the medians of the
-# 14 datasets (grey band, from Table S11, sheet correlation_14_datasets).
+# 14 datasets (grey band, from Table S11, sheet correlation_14_datasets). The label of the unpaired curve states the
+# direction of the variance bias drawn here (Eq. 9): too large when r > 0, too small when r < 0.
 # The logo of the package (man/figures/logo.png) is placed at the bottom left (layout "side", default) or in the upper-left corner of the plot ("inset").
 # Usage: python3 fig_toc.py <Table_S11_rat.xlsx> <output folder> <logo.png of the DiffPTM package> [side|inset]
 import sys
@@ -42,10 +43,10 @@ ax.set_yscale("log", base=2); ax.set_ylim(0.62, 2.5); ax.set_xlim(-0.2, 0.6)
 ax.set_yticks([1, 2]); ax.set_yticklabels(["1", "2"]); ax.minorticks_off(); ax.set_xticks([0, 0.3, 0.6]); ax.set_xticklabels(["0.0", "0.3", "0.6"])
 ax.tick_params(labelsize=5.5, length=2, colors="#333333")
 for s in ("top", "right"): ax.spines[s].set_visible(False)
-ax.set_xlabel("site–protein correlation", fontsize=6, labelpad=1); ax.set_ylabel("estimated / true variance", fontsize=6, labelpad=1)
+ax.set_xlabel("effective site–protein correlation r", fontsize=6, labelpad=1); ax.set_ylabel("estimated / true variance", fontsize=6, labelpad=1)
 ax.text(0.59, 0.84, "site paired with\nits protein: unbiased", ha="right", va="center", color=per, fontsize=5.6, fontweight="bold", linespacing=0.95)
-nb = (0.36, 1.95) if layout == "side" else (0.59, 1.27)
-ax.text(*nb, "no pairing:\nbiased", ha="right", va="center", color=unp, fontsize=5.6, fontweight="bold", linespacing=0.95)
+nb = (0.37, 1.90) if layout == "side" else (0.59, 1.27)
+ax.text(*nb, "no pairing: variance\ntoo large if r > 0,\ntoo small if r < 0", ha="right", va="center", color=unp, fontsize=5.4, fontweight="bold", linespacing=0.95)
 ax.text(np.mean(band), 0.68, "medians of\n14 datasets", ha="center", va="center", fontsize=5, color="#4d4d4d", linespacing=0.9)
 if layout != "side":                                      # logo in the empty upper-left corner of the plot, drawn above it
     h = 0.38; axI = fig.add_axes([0.548, 0.575, h * asp, h], zorder=5); axI.imshow(logo, interpolation="lanczos"); axI.axis("off")

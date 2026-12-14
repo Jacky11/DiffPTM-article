@@ -3,15 +3,15 @@
 #     and pairing threshold r* at the p-value cutoff that the Benjamini-Hochberg procedure applied (bar), and sites called by
 #     the per-site model relative to the unpaired model on the same complete pairs.
 # (B) Atg16l1 data, the seven analyses on the 8,261 sites replicated across both mixtures and tested by all.
-# Inputs: results/motrpac/motrpac_six_by_dataset.tsv (scripts/motrpac_summary.R), results/review27/pairing_other_datasets.tsv
-# (scripts/review27_other_datasets.R), results/real/atg16l1_fig_calls_seven_analyses.tsv (scripts/fig4_atg16l1.R).
+# Inputs: results/motrpac/motrpac_six_by_dataset.tsv (scripts/motrpac_summary.R), results/pairing_other_datasets/pairing_other_datasets.tsv
+# (scripts/pairing_other_datasets.R), results/real/atg16l1_fig_calls_seven_analyses.tsv (scripts/fig4_atg16l1.R).
 suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(patchwork) }); source("scripts/theme.R")
 mod_col <- c(phosphorylation = "#0b3d7a", acetylation = "#1baf7a", ubiquitylation = "#eb6834")
 tname <- c(CORTEX = "brain cortex", HEART = "heart", KIDNEY = "kidney", LIVER = "liver", LUNG = "lung", SKMGN = "muscle", WATSC = "white adipose"); mname <- c(PHOSPHO = "phosphorylation", ACETYL = "acetylation", UBIQ = "ubiquitylation")
 six <- fread("results/motrpac/motrpac_six_by_dataset.tsv"); six[, c("assay", "tissue") := tstrsplit(dataset, "_")]
 six <- six[, .(label = paste0("rat ", tname[tissue], c(PHOSPHO = "", ACETYL = ", acetylation", UBIQ = ", ubiquitylation")[assay], " (6 vs 6)"), modification = mname[assay], r, threshold = threshold_bh,
                ratio = calls_per_site / calls_unpaired_complete_pairs, per_site = calls_per_site, unpaired = calls_unpaired_complete_pairs)]
-oth <- fread("results/review27/pairing_other_datasets.tsv")[comparison %in% c("KO_vs_WT_Late", "ProSer_vs_Ctrl", "ProSer_vs_Ctrl (mean of 20 splits)", "all contrasts")]
+oth <- fread("results/pairing_other_datasets/pairing_other_datasets.tsv")[comparison %in% c("KO_vs_WT_Late", "ProSer_vs_Ctrl", "ProSer_vs_Ctrl (mean of 20 splits)", "all contrasts")]
 oth <- oth[, .(label = c("mouse macrophages (4 vs 4, 2 mixtures)", "yeast (6 vs 6)", "yeast (3 vs 3)", "spike-in (2 vs 2)"), modification = c("phosphorylation", "phosphorylation", "phosphorylation", "ubiquitylation"), r, threshold = threshold_bh, ratio,
                per_site = calls_per_site, unpaired = calls_unpaired_complete_pairs)]
 A <- rbind(oth, six); A[, d := r - threshold]; A <- A[order(d)]; A[, label := factor(label, levels = label)]; A[, gain := ratio > 1]
@@ -32,8 +32,8 @@ p2 <- ggplot(A, aes(y = label)) + geom_vline(xintercept = 1, colour = "grey40", 
   labs(x = "sites called: per-site model /\nunpaired model on the same pairs", y = NULL) + theme_paper(9) + theme(axis.text.y = element_blank(), panel.grid.major.y = element_line(colour = "grey94"), axis.title.x = element_text(size = 8))
 # B ---------------------------------------------------------------------------------------------------------
 c7 <- fread("results/real/atg16l1_fig_calls_seven_analyses.tsv")
-# the unpaired model on complete pairs, the default of DiffPTM (scripts/review27_other_datasets.R), replaces the unpaired model on every observed value
-uc <- fread("results/review27/pairing_other_datasets.tsv")[dataset == "Atg16l1"]; c7[strategy == "unpaired", calls := uc$calls_unpaired_complete_pairs[match(contrast, uc$comparison)]]; stopifnot(!anyNA(c7$calls))
+# the unpaired model on complete pairs, the default of DiffPTM (scripts/pairing_other_datasets.R), replaces the unpaired model on every observed value
+uc <- fread("results/pairing_other_datasets/pairing_other_datasets.tsv")[dataset == "Atg16l1"]; c7[strategy == "unpaired", calls := uc$calls_unpaired_complete_pairs[match(contrast, uc$comparison)]]; stopifnot(!anyNA(c7$calls))
 fwrite(c7, "results/real/atg16l1_fig_calls_seven_analyses_complete_pairs.tsv", sep = "\t")
 lv <- c("per-site (DiffPTM default)", "consensus", "msqrob2PTM", "prophosqua correct-first", "unpaired", "prophosqua model-first", "MSstatsPTM")
 cols7 <- c("per-site (DiffPTM default)" = "#0b3d7a", "consensus" = "#5b9be6", "msqrob2PTM" = "#1baf7a", "prophosqua correct-first" = "#5a2d91", "unpaired" = "#c3d9f2", "prophosqua model-first" = "#b99ad8", "MSstatsPTM" = "#eb6834")

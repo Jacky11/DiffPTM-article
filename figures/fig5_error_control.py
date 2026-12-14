@@ -1,9 +1,10 @@
 # Figure 5: error control checked in real data (5% FDR).
-# Redrawn from the supplementary tables, with the same values and colours as the previous version:
+# Drawn from the supplementary tables:
 #   Table_S11_rat.xlsx   sheets seven_analyses_per_dataset, null_summary, unpaired_check_per_test
 #   Table_S5_yeast.xlsx  sheets yeast_holdout_summary, yeast_per_split
-# Changes: panel A has a legend for the size of the points (number of calls in the dataset) and a two-part axis that
-# enlarges the band above 0.8, the panels say which analyses they show, and the axis of panel D states its scale.
+# Panel A has a legend for the size of the points (number of calls in the dataset) and a two-part axis that enlarges the
+# band above 0.8, the panels say which analyses they show, panel C names the analyses in a key and the axis of panel D
+# states its scale.
 # Usage: python3 fig5_error_control.py <folder with the two tables> <output folder>
 import sys
 import numpy as np
@@ -79,7 +80,7 @@ for i, m in enumerate(order):
     ax.plot([i - 0.31, i + 0.31], [tot.loc[m, "confirmed"]] * 2, color=INK, linewidth=1.6, solid_capstyle="butt",
             zorder=4)
     ax.text(i, 1.05, f"{int(tot.loc[m, 'calls']):,}", ha="center", va="center", fontsize=6.6, color=INK)
-ax.text(7.45, 0.515, "a false call is confirmed half of the time", ha="right", va="bottom", fontsize=6.4, color=SUB)
+ax.text(7.45, 0.515, "a false positive is confirmed half of the time", ha="right", va="bottom", fontsize=6.4, color=SUB)
 ax.text(-0.52, 0.775, "scale compressed below 0.8", ha="left", va="top", fontsize=6.2, color=SUB)
 # explicit axis break: two short slashes on the left edge and a dashed line where the scale changes
 ax.axhline(BRK, color="#b5b5b5", linewidth=0.6, linestyle=(0, (4, 2)), zorder=1)
@@ -94,7 +95,7 @@ ax.set_ylim(0.36, 1.07)
 ax.set_yticks([0.4, 0.6, 0.8, 0.85, 0.9, 0.95, 1.0])
 ax.set_yticklabels(["0.4", "0.6", "0.80", "0.85", "0.90", "0.95", "1.00"])
 ax.minorticks_off()
-ax.set_ylabel("calls confirmed in sign\nby the held-out animals")
+ax.set_ylabel("confirmed in sign\nby the held-out animals")
 h1 = [Line2D([], [], marker="o", linestyle="", markersize=4.6, markerfacecolor=mod_col[k], markeredgewidth=0,
              alpha=0.8, label=mod_name[k]) for k in ["ACETYL", "PHOSPHO", "UBIQ"]]
 l1 = ax.legend(handles=h1, loc="upper left", bbox_to_anchor=(1.015, 1.0), frameon=False, fontsize=6.6,
@@ -104,10 +105,10 @@ ax.add_artist(l1)
 h2 = [Line2D([], [], marker="o", linestyle="", markersize=np.sqrt(area(n)), markerfacecolor="#777777",
              markeredgewidth=0, label=f"{n:,}") for n in [10, 500, 2000]]
 ax.legend(handles=h2, loc="upper left", bbox_to_anchor=(1.015, 0.52), frameon=False, fontsize=6.6,
-          title="size of a point:\nsites called in the dataset", title_fontsize=6.6, handletextpad=0.5,
+          title="size of a point:\nsignificant sites", title_fontsize=6.6, handletextpad=0.5,
           labelspacing=0.5, borderpad=0.5, facecolor="white", edgecolor="none", framealpha=1, alignment="left")
 tag(ax, "A", "rat, females vs males, 6 vs 6 (sedentary group), the seven analyses and the unpaired model on all "
-             "values.\nPoints: datasets with ten calls or more. Bar: the calls of the 11 datasets pooled, with their "
+             "values.\nPoints: datasets with ten significant sites or more. Bar: the significant sites of the 11 datasets pooled, with their "
              "number at the top", x=0.012)
 
 # ---- B: rat, comparisons in which no change is expected ------------------------------------------------------------
@@ -129,7 +130,7 @@ ax.set_xticks([0, 0.1, 0.2, 0.3])
 ax.set_xticklabels(["0%", "10%", "20%", "30%"])
 ax.set_xlim(0, 0.42)
 ax.set_ylim(-0.55, len(ordB) + 0.05)
-ax.set_xlabel("comparisons with at least one call")
+ax.set_xlabel("mock analyses with at least one significant site")
 tag(ax, "B", "rat, no change expected: 3 vs 3 animals of one sex and group\n(96 comparisons), six analyses "
              "and the unpaired model on all values", x=0.012)
 
@@ -179,19 +180,22 @@ for m in H.index:
     r = H.loc[m]
     ax.plot([r["calls"]] * 2, [r["concordance_lo"], r["concordance_hi"]], color=cols[m], linewidth=1.1, zorder=3)
     ax.scatter(r["calls"], r["sign_concordance"], s=26, color=cols[m], zorder=4, linewidths=0)
-    end, dx, dy, ha, va = lab[m]
-    yb = {"hi": r["concordance_hi"], "lo": r["concordance_lo"], "mid": r["sign_concordance"]}[end]
-    ax.annotate(flat(m), (r["calls"], yb), xytext=(dx, dy), textcoords="offset points", ha=ha, va=va, fontsize=6.9,
-                color=INK)
+# key in the empty part of the panel, the analyses in the order of their number of calls (left to right in the plot)
+keyC = sorted(H.index, key=lambda m: H.loc[m, "calls"])
+ax.legend(handles=[Line2D([], [], marker="o", linestyle="-", linewidth=1.1, markersize=4.6, color=cols[m], markeredgewidth=0,
+                          label=f"{flat(m)} ({H.loc[m, 'calls']:,.0f})") for m in keyC],
+          loc="lower left", bbox_to_anchor=(0.0, 0.015), ncol=1, frameon=True, facecolor="white", edgecolor="none", framealpha=0.9,
+          fontsize=6.2, handlelength=1.2, handletextpad=0.5, labelspacing=0.2, borderpad=0.25,
+          title="analysis (significant sites), left to right", title_fontsize=6.2, alignment="left")
 ax.set_xscale("log")
 ax.set_xticks([50, 100, 300, 1000])
 ax.set_xticklabels(["50", "100", "300", "1000"])
 ax.minorticks_off()
 ax.set_xlim(36, 1600)
-ax.set_ylim(0.775, 0.985)
+ax.set_ylim(0.742, 0.985)
 ax.set_yticks([0.80, 0.85, 0.90, 0.95])
-ax.set_xlabel("sites called on the test half (mean of 20 splits)")
-ax.set_ylabel("calls confirmed in sign\nby the held-out half")
+ax.set_xlabel("significant sites on the test half (mean of 20 splits)")
+ax.set_ylabel("confirmed in sign\nby the held-out half")
 tag(ax, "C", "yeast, ProSer strain vs control, 3 vs 3 replicates.\nBars: 95% bootstrap intervals over the splits",
     x=0.012)
 
@@ -217,7 +221,7 @@ ax.set_xlim(np.log1p(-0.12), np.log1p(5600))
 ax.set_ylim(-0.6, len(ordD) - 0.4)
 ax.set_yticks(y)
 ax.set_yticklabels([flat(m) for m in ordD], fontsize=7.1)
-ax.set_xlabel("sites called, no change expected\n(axis: logarithm of 1 + count)")
+ax.set_xlabel("significant sites in mock analyses\n(axis: logarithm of 1 + count)")
 tag(ax, "D", "yeast, 3 vs 3 replicates of one strain (40 comparisons).\nBar and number: median", x=0.495)
 
 fig.savefig(f"{out}/Figure5_error_control.pdf")
