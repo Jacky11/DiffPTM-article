@@ -1,0 +1,9 @@
+contrast	variant	sites	calls	article_calls
+KO_vs_WT_Early	moderated	8261	665	665
+KO_vs_WT_Early	unmoderated	8261	596	596
+KO_vs_WT_Late	moderated	8261	876	876
+KO_vs_WT_Late	unmoderated	8261	820	820
+KO_vs_WT_Uninfect	moderated	8261	160	160
+KO_vs_WT_Uninfect	unmoderated	8261	168	168
+Late_vs_Uninfect_WT	moderated	8261	2479	2479
+Late_vs_Uninfect_WT	unmoderated	8261	2425	2425

@@ -1,0 +1,5 @@
+scenario	method	datasets	mean_fdp	sensitivity	article_mean_fdp	article_sensitivity	datasets_with_identical_calls	max_abs_difference_in_calls
+grid	prophosqua_cf_imputed_protein	60	0.0992864439102721	0.730962962962963	0.0992864439102721	0.730962962962963	60	0
+grid	prophosqua_cf_observed_protein	60	0.103292580174402	0.731111111111111	0.103292580174402	0.731111111111111	60	0
+site_var_hetero	prophosqua_cf_imputed_protein	60	0.0616858393178302	0.129851851851852	0.0616858393178303	0.129851851851852	60	0
+site_var_hetero	prophosqua_cf_observed_protein	60	0.0659806040190208	0.129481481481481	0.0659806040190208	0.129481481481481	60	0

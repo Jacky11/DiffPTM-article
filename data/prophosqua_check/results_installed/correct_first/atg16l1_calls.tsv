@@ -1,0 +1,9 @@
+contrast	method	sites	calls	article_sites	article_calls
+KO_vs_WT_Early	prophosqua_cf_imputed_protein	8261	959	8261	959
+KO_vs_WT_Early	prophosqua_cf_observed_protein	8261	967	8261	967
+KO_vs_WT_Late	prophosqua_cf_imputed_protein	8261	1204	8261	1204
+KO_vs_WT_Late	prophosqua_cf_observed_protein	8261	1210	8261	1210
+KO_vs_WT_Uninfect	prophosqua_cf_imputed_protein	8261	234	8261	234
+KO_vs_WT_Uninfect	prophosqua_cf_observed_protein	8261	235	8261	235
+Late_vs_Uninfect_WT	prophosqua_cf_imputed_protein	8261	2887	8261	2887
+Late_vs_Uninfect_WT	prophosqua_cf_observed_protein	8261	2895	8261	2895
