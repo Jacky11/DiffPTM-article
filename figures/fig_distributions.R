@@ -1,11 +1,11 @@
-# Figure 3: the effective site-protein correlation in 14 datasets, and Figure S12.
+# Figure 3: the effective site-protein correlation in 14 datasets, and Figure S5.
 # Figure 3: distribution over sites of the per-site estimates (site_protein_correlation()) in each dataset: observed (filled),
 #     and expected from sampling error alone if every site had the median value (line); thick tick, median; dashed and dotted
 #     ticks, threshold of Eq. 10 and the same threshold with the degrees of freedom of Eq. 11 (additional_checks/threshold_per_dataset.R).
 #     Next to each distribution: the median over sites of the effective correlation r with its 95 % interval (proteins
 #     resampled), the medians of the Pearson correlation rho of the
 #     site and protein residuals and of the site-to-protein variance ratio k, and the two thresholds.
-# Figure S12 (A) Rat study: Spearman correlation, between two tissues, of the mean estimate of each protein.
+# Figure S5 (A) Rat study: Spearman correlation, between two tissues, of the mean estimate of each protein.
 #     (B) Rat study, seven phosphoproteomes: Gene Ontology terms whose proteins have a higher or lower effective correlation.
 #     Filled points: terms that differ from the other proteins at 5 % FDR (additional_checks/go_adjusted.R, unadjusted values).
 # Inputs: results/motrpac, results/yeast, results/atg16l1/inputs_atg16l1_experiment.rds, results/spikein_results_limma_published.rds,

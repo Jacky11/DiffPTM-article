@@ -1,4 +1,4 @@
-"""Figure S8: the six steps of the DiffPTM interface in a 2 x 3 grid.
+"""Figure S2: the six steps of the DiffPTM interface in a 2 x 3 grid.
 Usage: python3 fig_s8_grid.py <screenshot folder from shots.py> <output png>
 Each screenshot (2880 px wide) is scaled to half width. Long pages are cut
 at 2420 px in row 1 and 3130 px in rows 2 and 3."""

@@ -2,7 +2,7 @@
 # made by interface_example/shots.py (1440 x 960 viewport, device scale 2), so that the text can be read at the size of the
 # printed figure: the choice of the methods and of the pairing in the Statistics step (A), the pairing advice returned with
 # the results (B), the volcano plot of the usage analysis in the Results step (C) and the distribution of the effective
-# correlation over the sites (D). Every step is shown in full in Figure S8.
+# correlation over the sites (D). Every step is shown in full in Figure S2.
 # Usage: python3 fig7_interface.py <folder with the S*.png screenshots> <output folder>
 import sys
 from PIL import Image, ImageDraw, ImageFont
