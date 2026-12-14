@@ -9,4 +9,4 @@ matter	2.16.0	https://github.com/bioc/matter	RELEASE_3_24	dfac49a9dc8ce3d242c094
 data.table	1.18.99	https://github.com/Rdatatable/data.table	master	a029cc20103e1532d740e91faaec1831e9ad5a2a	development version, needed by MSstats 4.22.0
 irlba	2.4.1	CRAN	-	-	none (dependency of matter)
 prolfqua	1.9.5	https://github.com/wolski/prolfqua	main	303a490a478aa8c985b66d6af8160b60af19783e	DESCRIPTION: R requirement lowered to R (>= 4.3); base operator %||% of R 4.4 added (the model-first test was also checked against an unmodified installation)
-prophosqua	0.3.0	https://github.com/prolfqua/prophosqua	main	9a5d640489f16c5df7c2b96c8e4cb89ea364a0c9	not installed: its function .test_diff_diff() copied in real_data/review19_prolfqua_functions.R (MIT licence)
+prophosqua	0.3.0	https://github.com/prolfqua/prophosqua	main	9a5d640489f16c5df7c2b96c8e4cb89ea364a0c9	not installed: its function .test_diff_diff() copied in real_data/prolfqua_functions.R (MIT licence)
