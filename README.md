@@ -19,7 +19,7 @@ mapped to their scripts in the index below.
 | `simulations/` | simulations that are not in `inst/benchmark` of the package |
 | `real_data/` | spike-in, Atg16l1, yeast and rat analyses |
 | `tables/` | from result files to the tables of the article and of the Supporting Information |
-| `figures/` | figure scripts of the article (Figures 1 to 7, Figure S8, graphical abstract) |
+| `figures/` | figure scripts of the article (Figures 1 to 7, Figure S2, graphical abstract) |
 | `supplement/` | scripts of the supplementary checks, run in successive rounds of analysis (below) |
 | `two_variances/` | unpaired test with two moderated variances, 40 datasets per setting for Figures 4 and 6, uncertainty of the real-data checks (below) |
 | `additional_checks/` | missing protein values in the simulations, the mechanism of the excess of the Welch test, the scales of the simulated and real data, and the Atg16l1 calls on the sites with complete pairs, a common set of simulated sites, more rat permutations, the sensitivity of the effective correlation to its threshold, and the unpaired model with corrected degrees of freedom on every simulation series and every check on real data (below) |
@@ -89,7 +89,7 @@ archived at Zenodo with the release of this repository.
 | Figure 1 | `figures/fig1_concept.py` | `real_data/atg16l1_seven_analyses.R`; numbers of the caption: `additional_checks/atg16l1_flow_example.R` |
 | Figure 2A-B | `figures/fig_theory.R` | Equations 9, 10 and 11; grey bands: Table S11, sheet `correlation_14_datasets`; table of the thresholds: `additional_checks/threshold_sensitivity.R` |
 | Figure 2C | `figures/fig_theory.R` | `simulations/df_check_unequal_variances.R`; moderated version: `simulations/df_check_moderated.R` (Table S7) |
-| Figure 3 and Figure S12 | `figures/fig_distributions.R` (computes the per-site effective correlation of the spike-in, Atg16l1 and yeast experiments with `site_protein_correlation()`, and the 95 % interval of each median by resampling proteins; the folder of the figures is given by the environment variable `FIGOUT`) | rat: `real_data/motrpac_correlation.R`; thresholds: `additional_checks/threshold_per_dataset.R`; Gene Ontology terms: `additional_checks/go_ancestors.py`, `go_adjusted.R` |
+| Figure 3 and Figure S5 | `figures/fig_distributions.R` (computes the per-site effective correlation of the spike-in, Atg16l1 and yeast experiments with `site_protein_correlation()`, and the 95 % interval of each median by resampling proteins; the folder of the figures is given by the environment variable `FIGOUT`) | rat: `real_data/motrpac_correlation.R`; thresholds: `additional_checks/threshold_per_dataset.R`; Gene Ontology terms: `additional_checks/go_ancestors.py`, `go_adjusted.R` |
 | Figure 4 | `figures/fig4_realistic.py` (reads `realistic_ratio_by_setting.tsv`) | `additional_checks/realistic_ratio_sims.R` (540 datasets with the variances of real data; per-site model and the two unpaired models), `realistic_ratio_summary.R`; the eight analyses on 40 of these datasets: `realistic_ratio_all_analyses.R` (Table S13, sheets `realistic_*`) |
 | Figure 5 | `figures/fig5_error_control.py` (reads Tables S5 and S11) | `real_data/yeast_prepare.R`, `yeast_holdout.R`, `yeast_summary.R`, `motrpac_prepare.R`, `motrpac_models.R`; `tables/add_slow_analyses.py` |
 | Figure 6 | `figures/fig6_levels.py` (reads Table S13) | package: `run_fdr_levels.R` (seeds 1 to 20) and `two_variances/run_fdr_levels_more_seeds.R` (seeds 21 to 40); `simulations/summarise_fdr_levels.R`, `tables/levels_summary.R`, `two_variances/levels_merge_hetero.R`, `tables/add_levels_extra.py`; `real_data/levels_yeast.R`, `levels_motrpac.R` |
@@ -99,18 +99,11 @@ archived at Zenodo with the release of this repository.
 | Table 2 | `tables/table2_article.py` (reads Table S13) | sheets `levels_sims_real_range`, `levels_extra_real_range`, `by_setting`, `corrected_views` and `corrected_by_setting` |
 | Table 3 | text of the article | rows of the benchmark summary (Table S13, sheet `benchmark_summary`: `tables/table3_jpr.R`, then `tables/benchmark_summary_tsv.py`); corrected unpaired model: sheets `corrected_*` of Table S13 and `heavy_tests` of Table S2 |
 | Table 4 | text of the article | thresholds: `pairing_advice()` of the package |
-| Figure S1 | `supplement/fig_calibration_factor.R` | `supplement/theory_check.R` |
-| Figure S2 | `supplement/fig2_simulation_v2.R` | package: `run_simulation.R`, `run_msstatsptm_main_grid.R` |
-| Figure S3 | `supplement/factorial.R` | package: `run_factorial.R` |
-| Figure S4 | `supplement/consensus_mechanism_summaries.R` | package: `run_additional_sims.R`, `run_consensus_mechanism.R` |
-| Figure S5 | `supplement/fig3_spikein.R` | package: `run_spikein.R`; `real_data/spikein_rerun.R` |
-| Figure S6 | `supplement/fig_atg16l1_design.R` | `supplement/realdata_checks_per_site.R` |
-| Figure S7 | `supplement/fig4_atg16l1.R` | `real_data/real_atg16l1.R`, `real_atg16l1_refit_single.R` |
-| Figure S8 | `figures/fig_s8_grid.py` | `figures/interface_example/shots.py` |
-| Figure S13 (first benchmark) | `figures/fig_simulations.R` | package: `run_low_correlation.R`, `run_additional_sims.R`, `run_current_releases.R`, `run_prophosqua_correct_first.R`; then `tables/low_correlation_summary.R`; `two_variances/run_fdr_levels_more_seeds.R`, `levels_merge_hetero.R`, `two_variance_tables.py` (40 datasets per setting); corrected unpaired model and panels C and D: `additional_checks/corrected_all_sims_summary.R` (sheets `corrected_by_setting` and `corrected_views` of Table S13) |
-| Figure S9 | `supplement/fig2_simulation_v2.R` (panels D and E of the figure it draws) | `supplement/beta_sims.R` |
-| Figure S10 | `supplement/figS9_workflow.py` | `normalisation_diagnostics()` of the package |
-| Figure S11 | `figures/fig_threshold.R` | `real_data/motrpac_summary.R` (rat, 6 vs 6) and `real_data/pairing_other_datasets.R` (Atg16l1, yeast, spike-in); panel B: `supplement/fig4_atg16l1.R` |
+| Figure S1 | `supplement/consensus_mechanism_summaries.R` | package: `run_additional_sims.R`, `run_consensus_mechanism.R` |
+| Figure S2 | `figures/fig_s8_grid.py` | `figures/interface_example/shots.py` |
+| Figure S3 | `supplement/fig2_simulation_v2.R` (panels D and E of the figure it draws) | `supplement/beta_sims.R` |
+| Figure S4 | `figures/fig_threshold.R` | `real_data/motrpac_summary.R` (rat, 6 vs 6) and `real_data/pairing_other_datasets.R` (Atg16l1, yeast, spike-in); panel B: `supplement/fig4_atg16l1.R` |
+| Figure S6 (first benchmark) | `figures/fig_simulations.R` | package: `run_low_correlation.R`, `run_additional_sims.R`, `run_current_releases.R`, `run_prophosqua_correct_first.R`; then `tables/low_correlation_summary.R`; `two_variances/run_fdr_levels_more_seeds.R`, `levels_merge_hetero.R`, `two_variance_tables.py` (40 datasets per setting); corrected unpaired model and panels C and D: `additional_checks/corrected_all_sims_summary.R` (sheets `corrected_by_setting` and `corrected_views` of Table S13) |
 | Tables S1, S2, S3, S4, S6, S7 | `tables/build_jpr_tables.py` | below |
 | Table S1 | | package: `run_simulation.R`, `run_extra_seeds.R`, `run_msstatsptm_main_grid.R`; `supplement/make_tables_S1_S2.R` |
 | Table S2 | | package: `run_spikein.R`; `supplement/make_table_S4_spikein.R` |
@@ -120,11 +113,11 @@ archived at Zenodo with the release of this repository.
 | Table S6 | | package: `run_factorial.R`, `run_sensitivity.R`, `run_sensitivity_complete_pairs.R`, `run_combination.R`; `supplement/factorial.R`, `combined_calls.R`; `simulations/run_spread_small_sims.R` with `tables/summarise_spread_small.py` (sheets `spread_*`, `small_changes_*`) |
 | Table S7 | | `supplement/make_table_S15.R`, `table_S15_extra_sheets.R` and the `tables_*.R` scripts; `simulations/df_check_moderated.R`; `real_data/r_normalisation.R` |
 | Table S8 | `tables/build_table_s8.py` | |
-| Tables S9, S10, S14, S15 | printed in the Supporting Information | |
+| Tables S9, S10, S14 | printed in the Supporting Information | |
 | Table S11 | | `real_data/motrpac_prepare.R`, `motrpac_models.R`, `motrpac_summary.R` (sheets `six_vs_six`, `test_set_diagnostics`, `threshold_per_test_set`), `motrpac_correlation.R`; `tables/bootstrap_median_correlation.R`; `tables/add_slow_analyses.py` |
 | Table S12 | | package: `run_current_releases.R`, `run_prophosqua_correct_first.R`; `real_data/prophosqua_correct_first_atg16l1.R`; `supplement/tables_prophosqua_correct_first.R` |
 | Table S13 | | package: `run_low_correlation.R`, `run_fdr_levels.R`; `simulations/design_sims.R`; `tables/low_correlation_tables.R`, `levels_tables.R`, `design_tables.R`; `two_variances/` (sheets `levels_sims_*`, `two_variances_*`, `rat_no_change_uncertainty`, `rat_no_change_two_variances`, `threshold_prospective`, `yeast_two_variances`, and the hetero rows of `by_setting`) |
-| Table S16 | printed in the Supporting Information | `real_data/atg16l1_seven_analyses.R` |
+| Table S15 | printed in the Supporting Information | `real_data/atg16l1_seven_analyses.R` |
 
 `tables/build_jpr_tables.py` assembles the Excel tables of the article from TSV exports (`tables/dump_sheets.py`) of
 the workbooks written by the scripts of `supplement/` and `real_data/`. It renumbers them, removes the sheets that the
@@ -133,7 +126,7 @@ article does not use and adds the sheets of the last analyses.
 Rewritten scripts. `real_data/motrpac_summary.R` (rat, 6 vs 6: diagnostics of each test set and summary per dataset)
 and `real_data/pairing_other_datasets.R` (per-site model against the unpaired model on the same complete pairs in the
 Atg16l1, yeast and spike-in data, and the spike-in evaluation of the unpaired model on complete pairs), from which
-Figure S11 is drawn, were rewritten from the methods of the article. Run on the outputs of `motrpac_models.R` and on
+Figure S4 is drawn, were rewritten from the methods of the article. Run on the outputs of `motrpac_models.R` and on
 the processed data, they reproduce Table S11 (sheets `six_vs_six`, `test_set_diagnostics`, `threshold_per_test_set`)
 and Table S12 (sheets `pairing_other_datasets`, `spikein_unpaired_complete_pairs`) to the last digit.
 
@@ -142,7 +135,7 @@ comparison of the yeast and Atg16l1 data (Table S5), the spike-in sheets on prop
 results on the simulations other than those with 20 % missing values (`prophosqua_all_per_dataset.tsv`, read by
 `tables/low_correlation_summary.R`) were not kept. Their results are in the supplementary tables. The rat and yeast
 scripts were rewritten from the methods of the article and checked against the published tables: the checks are listed
-in the first lines of each script. The Gene Ontology comparison of the rat phosphoproteomes (Figure S12B; Table S11, sheets
+in the first lines of each script. The Gene Ontology comparison of the rat phosphoproteomes (Figure S5B; Table S11, sheets
 `GO_*`) is computed by `additional_checks/go_adjusted.R`.
 
 ## Unpaired test with two variances and related checks (`two_variances/`)
@@ -167,10 +160,10 @@ analyses `two_variances_welch,two_variances_min` (defined in `real_data/yeast_fu
 | `protein_missingness_sims.R` | the simulations with variances that differ from site to site, repeated with 10 % (the benchmark), 40 % and 70 % of missing values among the peptides of the proteins, for the three single models (Supplementary Note 3; Table S13, sheets `protein_missing_*`) |
 | `welch_mechanism.R` | null sites without moderation: the statistic with two variances referred to estimated and to true Welch–Satterthwaite degrees of freedom (Supplementary Note 1; Table S13, sheet `welch_mechanism`) |
 | `simulation_calibration.R` | residual standard deviations, variance ratio, prior degrees of freedom and size of the changes in three simulation structures, compared with the real datasets (Supplementary Note 2; Table S13, sheets `simulation_scales` and `scales_real_datasets`) |
-| `atg16l1_complete_sites.R` | calls of the seven analyses on the 8,254 Atg16l1 sites with complete pairs, with the adjustment recomputed over them (Supplementary Note 4; Table S7, sheets `atg16l1_complete_*`) |
+| `atg16l1_complete_sites.R` | calls of the seven analyses on the 8,254 Atg16l1 sites with complete pairs, with the adjustment recomputed over them (Table S7, sheets `atg16l1_complete_*`) |
 | `add_sheets_missing_proteins_scales.py` | writes these results, and those of the two checks of prophosqua on its own installation, into Tables S13 and S7 |
 | `common_set_sims.R` | the per-site and unpaired models on the simulated sites that both test, with the adjustment recomputed over this common set, and sensitivity among the true changes tested (Supplementary Note 3; Table S13, sheet `common_set_sims`) |
-| `rat_null_pvalue_curve.R` | 288 rat comparisons without expected change (three of the ten partitions of every cell with six animals): p-values of the per-site and unpaired models on the sites that both test with complete pairs (Supplementary Note 4; Table S13, sheets `rat_permutations_*`) |
+| `rat_null_pvalue_curve.R` | 288 rat comparisons without expected change (three of the ten partitions of every cell with six animals): p-values of the per-site and unpaired models on the sites that both test with complete pairs (Table S13, sheets `rat_permutations_*`) |
 | `df_check_n4_levels.R` | Figure 2C at three, four and five samples per condition and at three cutoffs (Supplementary Note 1; Table S13, sheet `type_I_error_n4_levels`) |
 | `r_threshold_sensitivity.R` | median effective correlation against the minimum of residual degrees of freedom required of a site (Supplementary Note 4; Table S11, sheet `r_threshold_sensitivity`) |
 | `atg16l1_msqrob2_and_examples.R` | the Atg16l1 sites whose msqrob2PTM estimate differs from the least-squares one, and the compensated sites by an explicit rule, among which the site of Figure 1C (Supplementary Note 4; Table S7) |
@@ -190,7 +183,7 @@ analyses `two_variances_welch,two_variances_min` (defined in `real_data/yeast_fu
 | `add_sheets_realistic_variances.py` | writes these results, and the 95 % intervals of the median effective correlation of the 14 datasets, into Tables S11 and S13 |
 | `realistic_pvalue_sims.R` | the 540 datasets of `realistic_ratio_sims.R` again, keeping the p-value of every site for the per-site model and the two unpaired models (series `base`), and 240 datasets each with a protein coefficient of 0.7 (`beta07`) and with a correlation drawn per site (`spread`) (Supplementary Notes 3 and 5) |
 | `realistic_pvalue_summary.R` | comparison at the same observed error rate (nominal level giving a mean FDP of 5 % and 10 %, sensitivity there) and summaries of the two other series (Table S13, sheets `realistic_matched_*` and `realistic_beta_spread`) |
-| `threshold_corrected_check.py` | the 15 comparisons of Figure S11 classified by the corrected threshold: per-site model against the corrected unpaired test (Supplementary Note 4; Table S13, sheet `threshold_corrected_check`) |
+| `threshold_corrected_check.py` | the 15 comparisons of Figure S4 classified by the corrected threshold: per-site model against the corrected unpaired test (Supplementary Note 4; Table S13, sheet `threshold_corrected_check`) |
 | `add_sheets_same_error_rate.py` | writes these results into Table S13 |
 | `spikein_atg16l1_corrected.R` | the same three models on the spike-in and on the Atg16l1 data |
 | `yeast_full_corrected.R` | the same on the yeast data with six replicates per strain. The splits and the comparisons without change are run by `real_data/yeast_holdout.R` and `real_data/motrpac_models.R` with the analyses `per_site,unpaired_complete_pairs,unpaired_corrected` |
@@ -202,12 +195,12 @@ analyses `two_variances_welch,two_variances_min` (defined in `real_data/yeast_fu
 | `consensus_se_check.R` | standard error of the consensus model returned by limma against Eq. 7, and variance ratio of Eq. 9, on 12,000 simulated sites for each of 12 settings (Supplementary Note 1; Table S13, sheet `consensus_se_check`) |
 | `outlier_sims.R`, `outlier_summary.R` | simulations in which 0, 2 or 5 % of the site and protein summaries are shifted by 1.5 to 3 log2 units: per-site and unpaired models, msqrob2PTM with robust regression and with least squares, 240 datasets (Supplementary Note 3; Table S13, sheets `outliers_*`) |
 | `go_ancestors.py` | ancestors and names of the Gene Ontology terms, from the ontology file |
-| `go_adjusted.R` | rat phosphoproteomes: Gene Ontology comparison of the mean effective correlation of the proteins, before and after adjustment for the number of sites of a protein, their complete pairs and the protein variance (Figure S12B, Supplementary Note 4; Table S11, sheets `GO_terms_summary`, `GO_terms_per_tissue`, `GO_covariates`) |
+| `go_adjusted.R` | rat phosphoproteomes: Gene Ontology comparison of the mean effective correlation of the proteins, before and after adjustment for the number of sites of a protein, their complete pairs and the protein variance (Figure S5B, Supplementary Note 4; Table S11, sheets `GO_terms_summary`, `GO_terms_per_tissue`, `GO_covariates`) |
 | `add_sheets_further_checks.py` | writes these results into Tables S7, S11 and S13 |
 | `r_robustness.R` | median effective correlation of 13 datasets with residuals winsorised at 2.5 robust standard deviations, with variances from median absolute deviations, and on the sites with every pair complete (Supplementary Note 4, Table S7 sheet `r_robustness`) |
 | `atg16l1_usage_vs_abundance.R` | Atg16l1 common set: usage calls against site-abundance calls, sites per protein, and the list of the 8,261 sites with their identifier fields (Table S7 sheets `atg16l1_usage_vs_abundance` and `atg16l1_common_set`) |
 | `df_empirical_check.R` | Eq. 11 against the degrees of freedom that reproduce the simulated tail of the pooled statistic, and the t-tests of Figure 2C against the single models of DiffPTM without moderation (Supplementary Note 1, Table S13 sheets `df_empirical_check` and `ttest_single_model`) |
-| `wrapper_validation.R` | DiffPTM running msqrob2PTM and MSstatsPTM against direct calls of msqrob2 and of MSstatsPTM on the example dataset of the package (Supplementary Note 6, Table S7 sheet `wrapper_validation`) |
+| `wrapper_validation.R` | DiffPTM running msqrob2PTM and MSstatsPTM against direct calls of msqrob2 and of MSstatsPTM on the example dataset of the package (Table S7, sheet `wrapper_validation`) |
 | `spikein_heavy_tests.py` | spike-in: heavy-site tests made by each analysis and sensitivity on the tests common to all (Table S2 sheet `heavy_tests`) |
 | `add_sheets_robustness_checks.py` | writes these results into Tables S2, S7 and S13 |
 | `threshold_per_dataset.R` | the two thresholds of each of the 14 datasets: Eq. 10, and the same threshold with the degrees of freedom of Eq. 11 at the median variance ratio (Figure 3, Supplementary Note 4, Table S11 sheet `threshold_per_dataset`) |
