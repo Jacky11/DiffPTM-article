@@ -116,7 +116,7 @@ if want("S1"):
         ("fdp_distribution_summary", "Per analysis, samples per condition, missing rate and rho_bio (usage, nominal 5 %, no imputation): mean, SD, 95 % CI, median and 10th and 90th percentiles of the per-dataset FDP, share of datasets with FDP above 0.05 and 0.10, median, minimum and maximum number of calls, median TP and FP, mean sensitivity."),
         ("fdp_bootstrap_ci", "Mean FDP with bootstrap (2,000 resamples of datasets) and normal-approximation 95 % confidence intervals, 20 % missing values."),
         ("zero_call_summary", "Per entry (20 % missing values, no imputation): datasets, datasets without calls, mean FDP with and without them, median and 10th and 90th percentiles of the FDP, sites tested, median calls, mean sensitivity."),
-        ("Scripts", "inst/benchmark/run_simulation_v2.R of the DiffPTM package."),
+        ("Scripts", "inst/benchmark/run_simulation.R of the DiffPTM package."),
     ])
     for s in ["metrics", "by_class", "fdp_curve", "runtime", "fdp_distribution_summary", "fdp_bootstrap_ci", "zero_call_summary"]:
         print("S1", s, add_rows(wb, s, tsv(f"{DUMP}/S1/{s}.tsv")), flush=True)

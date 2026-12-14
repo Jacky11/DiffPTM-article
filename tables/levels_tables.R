@@ -1,0 +1,35 @@
+# Tables of the Supporting Information on the nominal FDR levels (manuscript/levels_tables.md, five tables
+# separated by @@SPLIT@@) and the corresponding sheets of Table S13 (source_data/Table_S13_low_correlation.xlsx, added to
+# the workbook written by scripts/low_correlation_tables.R, which must be run first).
+# Inputs: results/nominal_levels/levels_*.tsv (scripts/levels_summary.R). Run from the draft folder: Rscript scripts/levels_tables.R
+suppressPackageStartupMessages({ library(data.table); library(openxlsx) }); o <- "results/nominal_levels"
+lab <- c(per_site = "per-site model", consensus = "consensus model", unpaired = "unpaired model", unpaired_complete_pairs = "unpaired model", prophosqua_model_first = "prophosqua model-first", msqrob2PTM = "msqrob2PTM")
+ord <- c("per-site model", "consensus model", "unpaired model", "prophosqua model-first", "msqrob2PTM"); lv <- c(0.01, 0.02, 0.05, 0.10, 0.20); pc <- function(x) paste0(round(100 * x), " %")
+md <- function(d, w = rep(3, ncol(d))) { d <- as.data.frame(d, check.names = FALSE); c(paste0("| ", paste(names(d), collapse = " | "), " |"), paste0("|", paste(strrep("-", w), collapse = "|"), "|"), apply(d, 1, function(r) paste0("| ", paste(r, collapse = " | "), " |"))) }
+R <- fread(file.path(o, "levels_sims_real_range.tsv"))[level %in% lv]; R[, a := factor(lab[method], levels = ord)]
+t1 <- dcast(R[, .(Samples = n_rep, Analysis = a, level = factor(pc(level), levels = pc(lv)), x = sprintf("%.2f / %.3f / %.2f", sensitivity, mean_fdp, share_fdp_above_10))], Samples + Analysis ~ level, value.var = "x")
+M <- fread(file.path(o, "levels_sims_matched.tsv")); M[, a := factor(lab[method], levels = ord)]
+t2 <- M[range != "one correlation"][order(n_rep, a), .(Samples = n_rep, Analysis = a, `Nominal level giving a mean FDP of 5 %` = sprintf("%.1f %%", 100 * level_for_fdp_05), `Sensitivity there` = sprintf("%.2f", sensitivity_at_fdp_05),
+                                                    `Sensitivity at a nominal 5 %` = sprintf("%.2f", sensitivity_nominal_05), `Mean FDP at a nominal 5 %` = sprintf("%.3f", fdp_nominal_05))]
+B <- fread(file.path(o, "levels_sims_by_setting.tsv")); rs <- unique(B[, .(n_rep, rho, r)])
+w <- dcast(M[range == "one correlation" & method %in% c("per_site", "unpaired")], n_rep + rho ~ method, value.var = c("sensitivity_at_fdp_05", "level_for_fdp_05")); w <- merge(w, rs, by = c("n_rep", "rho"))
+f <- function(s, l) ifelse(is.na(s), "not reached", sprintf("%.2f (%.1f %%)", s, 100 * l))
+t3 <- w[order(n_rep, rho), .(Samples = n_rep, `$\\rho_{\\text{bio}}$` = rho, `$r$` = sprintf("%.2f", abs(r)), `Per-site model` = f(sensitivity_at_fdp_05_per_site, level_for_fdp_05_per_site), `Unpaired model` = f(sensitivity_at_fdp_05_unpaired, level_for_fdp_05_unpaired),
+                                 `Unpaired / per-site` = ifelse(is.na(sensitivity_at_fdp_05_unpaired), "", sprintf("%.2f", sensitivity_at_fdp_05_unpaired / sensitivity_at_fdp_05_per_site)))]
+rat <- fread(file.path(o, "levels_rat.tsv")); rat[, a := factor(lab[method], levels = ord)]
+t4 <- rbind(dcast(rat[what == "comparisons without change (3 vs 3)", .(Comparison = "3 vs 3 animals of one sex and group, no change expected: comparisons with at least one call, of 96", Analysis = a, level = factor(pc(level), levels = pc(lv)), x = as.character(with_calls))], Comparison + Analysis ~ level, value.var = "x"),
+            dcast(rat[what == "females vs males, sedentary (6 vs 6)", .(Comparison = "Females vs males, sedentary group, 6 vs 6, 11 datasets: sites called (share confirmed by the held-out animals)", Analysis = a, level = factor(pc(level), levels = pc(lv)), x = sprintf("%s (%.3f)", format(calls, big.mark = ",", trim = TRUE), confirmed))], Comparison + Analysis ~ level, value.var = "x"))
+ye <- fread(file.path(o, "levels_yeast.tsv")); ye[, a := factor(lab[method], levels = ord)]
+t5 <- rbind(dcast(ye[what == "mutant vs control (3 vs 3)", .(Comparison = paste0(strain, " strain vs control, 3 vs 3 replicates, 20 splits: mean number of sites called (share confirmed by the held-out replicates)"), Analysis = a, level = factor(pc(level), levels = pc(lv)), x = sprintf("%s (%.3f)", format(round(calls_mean), big.mark = ",", trim = TRUE), confirmed))], Comparison + Analysis ~ level, value.var = "x"),
+            dcast(ye[what == "comparisons without change (3 vs 3)", .(Comparison = "3 vs 3 replicates of one strain, 40 comparisons: comparisons with at least one call (median number of sites called)", Analysis = a, level = factor(pc(level), levels = pc(lv)), x = sprintf("%d (%s)", with_calls, format(calls_median)))], Comparison + Analysis ~ level, value.var = "x"))
+writeLines(c(md(t1, c(6, 14, 16, 16, 16, 16, 16)), "@@SPLIT@@", md(t2), "@@SPLIT@@", md(t3), "@@SPLIT@@", md(t4, c(34, 12, 11, 11, 11, 11, 11)), "@@SPLIT@@", md(t5, c(34, 12, 11, 11, 11, 11, 11))), "manuscript/levels_tables.md")
+f13 <- "source_data/Table_S13_low_correlation.xlsx"; wb <- loadWorkbook(f13)
+sh <- list(levels_README = data.frame(sheet = c("levels_sims_by_setting", "levels_sims_real_range", "levels_sims_matched", "levels_sims_per_dataset", "levels_rat", "levels_rat_per_test", "levels_yeast", "levels_yeast_per_split"),
+  content = c("Simulations with variances that differ from site to site (20 % missing PTM values, half missing at random; 20 datasets per correlation and sample size): sensitivity, mean false discovery proportion (FDP), share of datasets with FDP above 0.10 and mean number of calls, by correlation, analysis and nominal FDR level",
+              "The same, pooled over the correlations of the real datasets (rho_bio 0 to 0.3, 80 datasets per sample size)", "Nominal level at which the mean FDP is 5 % and sensitivity at that level (linear interpolation between the levels of the grid), pooled and by correlation",
+              "One row per dataset, analysis and nominal level", "Rat: comparisons without expected change with at least one call, and calls of the sedentary and of all female vs male comparisons with the share confirmed by the held-out animals, by analysis and nominal level",
+              "Rat: one row per test set, analysis and nominal level", "Yeast: mutant vs control on three replicates per strain (calls and share confirmed by the held-out replicates) and comparisons without expected change, by analysis and nominal level", "Yeast: one row per split, analysis and nominal level")),
+  levels_sims_by_setting = B, levels_sims_real_range = fread(file.path(o, "levels_sims_real_range.tsv")), levels_sims_matched = fread(file.path(o, "levels_sims_matched.tsv")), levels_sims_per_dataset = fread(file.path(o, "levels_sims_per_dataset.tsv")),
+  levels_rat = fread(file.path(o, "levels_rat.tsv")), levels_rat_per_test = fread("results/motrpac/motrpac_models_per_test_levels.tsv"), levels_yeast = fread(file.path(o, "levels_yeast.tsv")), levels_yeast_per_split = fread("results/yeast/yeast_per_split_levels.tsv"))
+for (n in names(sh)) { if (n %in% names(wb)) removeWorksheet(wb, n); addWorksheet(wb, n); writeData(wb, n, sh[[n]]) }
+saveWorkbook(wb, f13, overwrite = TRUE); cat("nominal-level tables written;", length(names(wb)), "sheets in Table S13\n")
