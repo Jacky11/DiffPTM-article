@@ -1,7 +1,7 @@
-# Review 5: Table S15, the additional checks of the fifth review, one sheet per analysis.
-# Run from the draft folder after the review5_* scripts and review4_sim_summaries.R: Rscript scripts/make_table_S15.R
+# Table S15, the additional checks, one sheet per analysis.
+# Run from the draft folder after diagnostic_null.R, null_splits.R, realdata_extra_calls.R, spikein_background.R, variance_mechanism.R and consensus_mechanism_summaries.R: Rscript scripts/make_table_S15.R
 suppressPackageStartupMessages({ library(data.table); library(openxlsx) })
-r <- "results/review"
+r <- "results/checks"
 sheets <- list(
   null_splits_summary = "null_splits_summary.tsv", null_splits_per_comparison = "null_splits_per_comparison.tsv",
   atg16l1_beta_robustness = "atg16l1_beta_robustness.tsv", atg16l1_calls_by_site_class = "atg16l1_unpaired_calls_by_site_class.tsv",
@@ -25,4 +25,4 @@ readme <- data.table(sheet = names(sheets), source = file.path(r, unlist(sheets)
 wb <- createWorkbook(); addWorksheet(wb, "README"); writeDataTable(wb, "README", readme); setColWidths(wb, "README", 1:3, c(32, 50, 120))
 for (s in names(sheets)) { f <- file.path(r, sheets[[s]]); if (!file.exists(f)) { message("missing ", f); next }
   addWorksheet(wb, s); writeDataTable(wb, s, fread(f)) }
-saveWorkbook(wb, "source_data/Table_S15_review5_checks.xlsx", overwrite = TRUE); cat("Table S15 written\n")
+saveWorkbook(wb, "source_data/Table_S15_additional_checks.xlsx", overwrite = TRUE); cat("Table S15 written\n")

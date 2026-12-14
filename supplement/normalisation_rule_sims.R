@@ -26,7 +26,7 @@ scen <- list(
   bio_subset_10pc    = list(bio_frac = 0.10, bio_size = 1),         # (validation only) fewer sites
   bio_subset_small   = list(bio_frac = 0.25, bio_size = 0.5),       # (validation only) smaller changes
   tech_shift_small   = list(tech_shift = 0.25),                     # (validation only) smaller technical shift
-  bio_subset_50pc    = list(bio_frac = 0.50, bio_size = 1),         # (extension, review 7) half of the sites gain 1 log2
+  bio_subset_50pc    = list(bio_frac = 0.50, bio_size = 1),         # (extension) half of the sites gain 1 log2
   bio_bidirectional  = list(bio_frac = 0.25, bio_size = 1, bio_sign = "random"))  # (extension) 25 % of the sites change by +1 or -1
 right <- c(none = "either", loading_ptm = "global_median", loading_both = "global_median", tech_shift_ptm = "global_median",
            bio_subset = "median", bio_subset_loading = "either", bio_global = "median",

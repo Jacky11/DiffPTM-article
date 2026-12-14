@@ -1,11 +1,11 @@
 # Fig. S10: agreement of the usage estimates and standard errors between model forms, Atg16l1 data.
-# (Earlier version: review-requested agreement analyses on the biological datasets:
+# (Earlier version: agreement analyses on the biological datasets:
 # slope/intercept/RMSE of usage log2FC between strategies, absolute differences, SE ratios,
 # p-value correlation, overlap of calls at several FDR levels, Bland-Altman figure,
 # tested-universe breakdown and distribution of the within-sample correlation.
 suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(openxlsx) })
 source("scripts/theme.R")
-out <- "results/review"; dir.create(out, showWarnings = FALSE)
+out <- "results/checks"; dir.create(out, showWarnings = FALSE)
 
 lab <- c(limma_fixed = "Per-site paired single model (default)", limma = "Consensus single model", limma_unpaired = "Unpaired single model",
          msqrob2ptm = "msqrob2PTM (harmonised)", msstatsptm = "MSstatsPTM (harmonised)")

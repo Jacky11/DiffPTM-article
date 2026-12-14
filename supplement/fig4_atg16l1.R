@@ -5,15 +5,15 @@ z <- readRDS("results/real/atg16l1_results.rds"); x <- z$x
 lab <- c(limma_fixed = "per-site paired single model (default)", limma = "consensus single model", limma_unpaired = "unpaired single model",
          msqrob2ptm = "msqrob2PTM (harmonised)", msstatsptm = "MSstatsPTM (harmonised)")
 cols <- setNames(c("#0b3d7a", "#7fb0ea", "#c3d9f2", "#1baf7a", "#eb6834"), lab)
-# the default per-site paired model (scripts/review_fixed_fits.R) joins the strategies of the result file
-fx <- fread("results/review/atg16l1_limma_fixed.tsv")
+# the default per-site paired model (scripts/fixed_fits.R) joins the strategies of the result file
+fx <- fread("results/checks/atg16l1_limma_fixed.tsv")
 z$res <- rbind(as.data.table(z$res)[method != "limma_fixed"], fx[, intersect(names(z$res), names(fx)), with = FALSE], fill = TRUE)
 ctr_lab <- c(KO_vs_WT_Uninfect = "cKO vs WT\nuninfected", KO_vs_WT_Early = "cKO vs WT\nearly", KO_vs_WT_Late = "cKO vs WT\nlate", Late_vs_Uninfect_WT = "late vs uninfected\n(WT)")
 dpu <- z$res[analysis == "ptm_DPU" & !is.na(pvalue) & method %in% names(lab)]
 # panel A: calls among the sites tested by all four analyses in each contrast (same sites for every strategy),
-# with the Benjamini-Hochberg adjustment recomputed over that common universe (review 2, point 1)
+# with the Benjamini-Hochberg adjustment recomputed over that common universe 
 common <- dpu[, .(n = uniqueN(method)), by = .(feature_id, contrast)][n == 5, .(feature_id, contrast)]
-common <- merge(common, data.table::fread("results/review/replicated_sites.tsv"), by = c("feature_id", "contrast"))   # replicated across the two mixtures (msqrob2 1.22.0 also tests the others)
+common <- merge(common, data.table::fread("results/checks/replicated_sites.tsv"), by = c("feature_id", "contrast"))   # replicated across the two mixtures (msqrob2 1.22.0 also tests the others)
 dc <- merge(dpu, common, by = c("feature_id", "contrast"))
 dc[, adj_common := p.adjust(pvalue, "BH"), by = .(method, contrast)]
 cl <- dc[, .(called = sum(adj_common < 0.05, na.rm = TRUE), called_native_adjustment = sum(adj_pvalue < 0.05, na.rm = TRUE), tested = .N), by = .(method, contrast)]
@@ -23,8 +23,8 @@ pA <- ggplot(cl, aes(ctr, called, fill = strategy)) + geom_col(position = positi
   labs(x = NULL, y = "sites called (usage, FDR 5%)", title = "Model comparison on the common universe", subtitle = "8,261 sites replicated in both mixtures and tested by all five analyses; BH recomputed", tag = "A") + theme_paper(8) +
   theme(legend.position = "bottom", plot.subtitle = element_text(size = 7)) + guides(fill = guide_legend(nrow = 3))
 # observed correlation: residuals after removing condition and mixture effects, on complete pairs
-# (primary definition, scripts/review11_correlation.R)
-rh <- fread("results/review11/correlation_per_site_primary.tsv")[dataset == "Atg16l1" & !is.na(rho), .(feature_id, rho)]
+# (primary definition, scripts/observed_correlation.R)
+rh <- fread("results/testability_checks/correlation_per_site_primary.tsv")[dataset == "Atg16l1" & !is.na(rho), .(feature_id, rho)]
 pB <- ggplot(rh, aes(rho)) + geom_histogram(binwidth = 0.05, boundary = 0, fill = "#8c8c8c", colour = "white", linewidth = 0.15) +
   geom_vline(xintercept = median(rh$rho), linetype = "dashed") +
   annotate("text", x = median(rh$rho), y = Inf, vjust = 1.4, hjust = -0.05, size = 2.6, label = sprintf("median %.2f", median(rh$rho))) +

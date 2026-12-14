@@ -15,6 +15,6 @@ for (i in 1:3) for (j in (i + 1):4) {
                                        protein_fold_change = 2^abs(median(pl[ok])))
 }
 o <- rbindlist(out); print(o, digits = 3)
-fwrite(o, "results/review/spikein_light_site_ratio.tsv", sep = "\t")
+fwrite(o, "results/checks/spikein_light_site_ratio.tsv", sep = "\t")
 cat("heavy sites with known ratio:", sum(as.data.table(sp$truth)[analysis == "ptm_DPU", any(positive == 1), by = feature_id]$V1),
     "; their proteins:", uniqueN(m[feature_id %in% as.data.table(sp$truth)[analysis == "ptm_DPU" & positive == 1]$feature_id]$protein_ids), "\n")

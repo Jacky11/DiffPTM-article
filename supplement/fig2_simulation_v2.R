@@ -1,6 +1,6 @@
 # Figure 2 and Supplementary Figures S2-S5 from the v2 simulation grid
 # (results/sim2/sim2_metrics.tsv, sim2_by_class.tsv, sim2_fdp_curve.tsv, sim2_runtime.tsv; written by
-# DiffPTM/inst/benchmark/run_simulation_v2.R). Run from the draft folder: Rscript scripts/fig2_simulation_v2.R
+# DiffPTM/inst/benchmark/run_simulation.R). Run from the draft folder: Rscript scripts/fig2_simulation_v2.R
 suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(patchwork); library(openxlsx) })
 source("scripts/theme.R")
 
@@ -39,7 +39,7 @@ ci <- function(v) { v <- v[!is.na(v)]; c(mean = mean(v), lo = mean(v) - 1.96 * s
 summ <- function(d, value, by) { r <- d[, as.list(ci(get(value))), by = by]; setnames(r, c("mean", "lo", "hi"), paste0(value, c("", "_lo", "_hi"))); r }
 noimp <- c("limma_fixed|none", "limma|none", "limma_unpaired|none", "msqrob2ptm|none", "msstatsptm|none", "msstatsptm_native|aft")
 x_rho <- scale_x_continuous(breaks = c(0, 0.5, 0.9))
-# review 16: concise legend labels (full names in Table 1) and numbers of datasets in the panels
+# Concise legend labels (full names in Table 1) and numbers of datasets in the panels
 disp <- c("Per-site paired single model (DiffPTM default)" = "per-site (DiffPTM default)", "Consensus single model" = "consensus", "Unpaired single model" = "unpaired",
           "msqrob2PTM (harmonised)" = "msqrob2PTM", "MSstatsPTM (harmonised)" = "MSstatsPTM", "MSstatsPTM native (AFT imputation)" = "MSstatsPTM native (workflow)")
 n_txt <- function(d, lab = "point") { n_main <- max(d$n); n_other <- setdiff(unique(d$n), n_main)
@@ -75,7 +75,7 @@ short <- c("Per-site paired single model (DiffPTM default)" = "per-site (default
 cc[, label := factor(label, levels = arms[arm %in% noimp, label])]
 cc[, short := factor(short[as.character(label)], levels = unname(short))]
 cc[, metric := factor(metric, levels = c("ROC AUC (ranking)", "sensitivity at FDR 5% (calling)"), labels = c("ROC AUC\n(ranking)", "sensitivity\n(calling)"))]
-# review 5: two separate panels (ranking, calling), no value labels on the bars
+# Two separate panels (ranking, calling), no value labels on the bars
 pc_one <- function(met, ylab, tag, sub = NULL, xlab = TRUE) ggplot(cc[metric == met], aes(short, value, fill = label)) + geom_col(width = 0.7) +
   facet_wrap(~ rep_lab) + scale_fill_manual(values = lab_cols, guide = "none") + coord_cartesian(ylim = c(0, 1)) + scale_y_continuous(breaks = c(0, 0.5, 1)) +
   labs(x = NULL, y = ylab, tag = tag, subtitle = sub) + theme_paper(11.5) + sub_theme +
@@ -102,8 +102,8 @@ pD <- ggplot(dd, aes(rate, observed_fdr, colour = method, linetype = imp_lab, sh
 pD <- pD + guides(colour = guide_legend(order = 1), linetype = guide_legend(order = 2), shape = guide_legend(order = 2)) +
   theme(legend.position = "bottom", legend.box = "vertical", legend.spacing.y = unit(0, "mm"),
         legend.text = element_text(size = 7), legend.key.width = unit(7, "mm"), legend.key.height = unit(3.5, "mm"))
-# D, E: unit protein coefficient, 20 datasets per point (scripts/review13_beta.R: results/review13/beta_per_dataset.tsv)
-sm <- fread("results/review13/beta_per_dataset.tsv"); setnames(sm, c("fdp", "protein_driven_called"), c("observed_fdr", "call_rate")); sb <- copy(sm)
+# D, E: unit protein coefficient, 20 datasets per point (scripts/beta_sims.R: results/protein_coefficient_sims/beta_per_dataset.tsv)
+sm <- fread("results/protein_coefficient_sims/beta_per_dataset.tsv"); setnames(sm, c("fdp", "protein_driven_called"), c("observed_fdr", "call_rate")); sb <- copy(sm)
 beta_lab <- c(`per-site model` = "Per-site paired single model (DiffPTM default)", `consensus model` = "Consensus single model", `unpaired model` = "Unpaired single model", msqrob2PTM = "msqrob2PTM (harmonised)")
 beta_cols <- lab_cols[beta_lab]; beta_lty <- lab_lty[beta_lab]
 sm[, label := factor(beta_lab[method], levels = unname(beta_lab))]; sb[, label := factor(beta_lab[method], levels = unname(beta_lab))]
