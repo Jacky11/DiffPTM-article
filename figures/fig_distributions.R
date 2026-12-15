@@ -1,10 +1,11 @@
 # Figure 3: the effective site-protein correlation in 14 datasets, and Figure S5.
 # Figure 3: distribution over sites of the per-site estimates (site_protein_correlation()) in each dataset: observed (filled),
-#     and expected from sampling error alone if every site had the median value (line); thick tick, median; dashed and dotted
-#     ticks, threshold of Eq. 10 and the same threshold with the degrees of freedom of Eq. 11 (additional_checks/threshold_per_dataset.R).
+#     and expected from sampling error alone if every site had the median value (line); thick tick, median; red dashed and purple
+#     dotted ticks, threshold of Eq. 10 and the same threshold with the degrees of freedom of Eq. 11 (additional_checks/threshold_per_dataset.R).
 #     Next to each distribution: the median over sites of the effective correlation r with its 95 % interval (proteins
 #     resampled), the medians of the Pearson correlation rho of the
-#     site and protein residuals and of the site-to-protein variance ratio k, and the two thresholds.
+#     site and protein residuals and of the site-to-protein variance ratio k, the two thresholds, and the place of the median
+#     relative to them (above both, between, below both).
 # Figure S5 (A) Rat study: Spearman correlation, between two tissues, of the mean estimate of each protein.
 #     (B) Rat study, seven phosphoproteomes: Gene Ontology terms whose proteins have a higher or lower effective correlation.
 #     Filled points: terms that differ from the other proteins at 5 % FDR (additional_checks/go_adjusted.R, unadjusted values).
@@ -49,32 +50,41 @@ fwrite(S, "results/motrpac/effective_correlation_distributions.tsv", sep = "\t")
 TH <- fread("results/threshold_per_dataset.tsv"); TH[, key := paste(sub("rat cortex", "rat brain cortex", dataset_name), modification)]
 S <- merge(S, TH[, .(key, thr = threshold_eq10, thr_c = threshold_corrected_df)], by = "key", all.x = TRUE, sort = FALSE); stopifnot(!anyNA(S$thr))
 S <- S[order(study, match(modification, names(mod_col)), -median)]; S[, label := factor(as.character(label), levels = as.character(label))]
-red <- "#b2182b"; cx <- c(1.13, 1.74, 1.92, 2.14, 2.34); ci_x <- 1.54
+red <- "#b2182b"; purple <- "#6a3d9a"
+S[, situation := ifelse(median > pmax(thr, thr_c), "above both", ifelse(median > pmin(thr, thr_c), "between", "below both"))]
 num <- function(v) sub("-0.00", "0.00", sprintf("%.2f", v))
-pA <- ggplot() + geom_vline(xintercept = 0, colour = "grey75", linewidth = 0.3) +
+lt <- c("expected from sampling error alone" = "solid", "threshold r* (Eq. 10)" = "dashed", "threshold r*c (Eq. 11 degrees of freedom)" = "11")
+pD <- ggplot() + geom_vline(xintercept = 0, colour = "grey75", linewidth = 0.3) +
   geom_area(data = D[what == "observed"], aes(x, y, fill = modification), alpha = 0.55) +
   geom_line(data = D[what == "sampling error alone"], aes(x, y, linetype = "expected from sampling error alone"), colour = "grey15", linewidth = 0.35) +
   geom_segment(data = S, aes(x = median, xend = median, y = 0, yend = 1.02), colour = "grey10", linewidth = 0.55) +
-  geom_segment(data = S, aes(x = thr, xend = thr, y = 0, yend = 0.8, linetype = "threshold r* (Eq. 10)"), colour = red, linewidth = 0.4) +
-  geom_segment(data = S, aes(x = thr_c, xend = thr_c, y = 0, yend = 0.8, linetype = "threshold r*c, with the degrees of freedom of Eq. 11"), colour = red, linewidth = 0.4) +
-  geom_text(data = S, aes(x = cx[1], y = 0.45, label = num(median)), hjust = 1, size = 2.5, colour = "grey10", fontface = "bold") +
-  geom_text(data = S, aes(x = ci_x, y = 0.45, label = paste0(num(median_lower), " to ", num(median_upper))), hjust = 1, size = 2.2, colour = "grey30") +
-  geom_text(data = cbind(S[1], x = ci_x, h = "95% interval"), aes(x = x, y = 1.5, label = h), hjust = 1, size = 2.2, colour = "grey30") +
-  geom_text(data = S, aes(x = cx[2], y = 0.45, label = num(median_rho)), hjust = 1, size = 2.5, colour = "grey10") +
-  geom_text(data = S, aes(x = cx[3], y = 0.45, label = sprintf("%.1f", median_k)), hjust = 1, size = 2.5, colour = "grey10") +
-  geom_text(data = S, aes(x = cx[4], y = 0.45, label = num(thr)), hjust = 1, size = 2.5, colour = red) +
-  geom_text(data = S, aes(x = cx[5], y = 0.45, label = num(thr_c)), hjust = 1, size = 2.5, colour = red) +
-  geom_text(data = cbind(S[1], x = cx, h = c("r", "\u03c1", "k", "r*", "r*c")), aes(x = x, y = 1.5, label = h), hjust = 1, size = 2.7, colour = "grey10", fontface = "italic") +
-  geom_text(data = cbind(S[1], x = 1.55, h = "medians over sites"), aes(x = x, y = 2.2, label = h), hjust = 0.5, size = 2.3, colour = "grey35") +
-  geom_text(data = cbind(S[1], x = cx[5], h = "thresholds"), aes(x = x, y = 2.2, label = h), hjust = 1, size = 2.3, colour = red) +
-  facet_grid(label ~ ., switch = "y") + scale_fill_manual(values = mod_col, name = NULL) +
-  scale_linetype_manual(values = c("expected from sampling error alone" = "solid", "threshold r* (Eq. 10)" = "dashed", "threshold r*c, with the degrees of freedom of Eq. 11" = "11"), name = NULL) +
+  geom_segment(data = S, aes(x = thr, xend = thr, y = 0, yend = 0.8, linetype = "threshold r* (Eq. 10)"), colour = red, linewidth = 0.5) +
+  geom_segment(data = S, aes(x = thr_c, xend = thr_c, y = 0, yend = 0.8, linetype = "threshold r*c (Eq. 11 degrees of freedom)"), colour = purple, linewidth = 0.6) +
+  facet_grid(label ~ ., switch = "y") + scale_fill_manual(values = mod_col, name = NULL) + scale_linetype_manual(values = lt, name = NULL) +
   scale_x_continuous(breaks = seq(-1, 1, 0.5)) + scale_y_continuous(breaks = NULL) + coord_cartesian(xlim = c(-1, 1), ylim = c(0, 1.08), expand = FALSE, clip = "off") +
   labs(x = "effective correlation r estimated for each site", y = NULL) + theme_paper(9) +
   theme(strip.text.y.left = element_text(angle = 0, hjust = 1, size = 7.2, face = "plain", lineheight = 0.9), strip.placement = "outside", panel.spacing.y = unit(1.1, "mm"), panel.grid = element_blank(),
-        plot.margin = margin(34, 182, 4, 2), axis.title.x = element_text(size = 8),
-        legend.position = "bottom", legend.box = "vertical", legend.text = element_text(size = 7), legend.key.size = unit(3.2, "mm"), legend.spacing.y = unit(0, "mm"), legend.margin = margin(0, 0, 0, 0)) +
-  guides(fill = guide_legend(order = 1), linetype = guide_legend(order = 2, nrow = 1, override.aes = list(colour = c("grey15", red, red))))
+        plot.margin = margin(34, 4, 4, 2), axis.title.x = element_text(size = 8)) +
+  guides(fill = guide_legend(order = 1), linetype = guide_legend(order = 2, nrow = 1, override.aes = list(colour = c("grey15", red, purple))))
+# table next to the distributions, one row per dataset, in its own coordinates (0 to 10)
+cx <- c(r = 0.9, ci = 3.5, rho = 4.65, k = 5.75, thr = 6.95, thr_c = 8.15); sx <- 8.55
+pT <- ggplot(S) +
+  geom_text(aes(x = cx[["r"]], y = 0.45, label = num(median)), hjust = 1, size = 2.5, colour = "grey10", fontface = "bold") +
+  geom_text(aes(x = cx[["ci"]], y = 0.45, label = paste0(num(median_lower), " to ", num(median_upper))), hjust = 1, size = 2.2, colour = "grey30") +
+  geom_text(aes(x = cx[["rho"]], y = 0.45, label = num(median_rho)), hjust = 1, size = 2.5, colour = "grey10") +
+  geom_text(aes(x = cx[["k"]], y = 0.45, label = sprintf("%.1f", median_k)), hjust = 1, size = 2.5, colour = "grey10") +
+  geom_text(aes(x = cx[["thr"]], y = 0.45, label = num(thr)), hjust = 1, size = 2.5, colour = red) +
+  geom_text(aes(x = cx[["thr_c"]], y = 0.45, label = num(thr_c)), hjust = 1, size = 2.5, colour = purple) +
+  geom_text(aes(x = sx, y = 0.45, label = situation), hjust = 0, size = 2.4, colour = "grey10") +
+  geom_text(data = cbind(S[1], x = c(cx[["r"]], cx[["rho"]], cx[["k"]], cx[["thr"]], cx[["thr_c"]]), h = c("r", "\u03c1", "k", "r*", "r*c")), aes(x = x, y = 1.5, label = h), hjust = 1, size = 2.7, colour = "grey10", fontface = "italic") +
+  geom_text(data = cbind(S[1], x = cx[["ci"]], h = "95% interval"), aes(x = x, y = 1.5, label = h), hjust = 1, size = 2.2, colour = "grey30") +
+  geom_text(data = cbind(S[1], x = sx, h = "median"), aes(x = x, y = 1.5, label = h), hjust = 0, size = 2.3, colour = "grey35") +
+  geom_text(data = cbind(S[1], x = 2.8, h = "medians over sites"), aes(x = x, y = 2.2, label = h), hjust = 0.5, size = 2.3, colour = "grey35") +
+  geom_text(data = cbind(S[1], x = 7.55, h = "thresholds"), aes(x = x, y = 2.2, label = h), hjust = 0.5, size = 2.3, colour = "grey35") +
+  facet_grid(label ~ .) + coord_cartesian(xlim = c(0, 10.8), ylim = c(0, 1.08), expand = FALSE, clip = "off") + theme_void(9) +
+  theme(strip.text = element_blank(), panel.spacing.y = unit(1.1, "mm"), plot.margin = margin(34, 2, 4, 0))
+pA <- pD + pT + plot_layout(widths = c(1, 1.08), guides = "collect") &
+  theme(legend.position = "bottom", legend.box = "vertical", legend.text = element_text(size = 7), legend.key.size = unit(3.2, "mm"), legend.spacing.y = unit(0, "mm"), legend.margin = margin(0, 0, 0, 0))
 out <- Sys.getenv("FIGOUT", "figures")
 ggsave(file.path(out, "Fig_distributions.pdf"), pA, width = 177, height = 150, units = "mm", device = cairo_pdf, family = "TeX Gyre Heros"); ggsave(file.path(out, "Fig_distributions.png"), pA, width = 177, height = 150, units = "mm", dpi = 300, bg = "white")
 # B ---------------------------------------------------------------------------------------------------------

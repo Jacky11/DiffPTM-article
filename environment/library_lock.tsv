@@ -1,0 +1,310 @@
+package	version	library	repository	git_url	git_branch	git_last_commit	git_last_commit_date
+AnnotationDbi	1.64.1	R system library		https://git.bioconductor.org/packages/AnnotationDbi	RELEASE_3_18	e5b997e	2023-11-01
+AnnotationFilter	1.26.0	R system library		https://git.bioconductor.org/packages/AnnotationFilter	RELEASE_3_18	be933b3	2023-10-24
+BH	1.84.0	R system library					
+Biobase	2.62.0	R system library		https://git.bioconductor.org/packages/Biobase	RELEASE_3_18	8201fbb	2023-10-24
+BiocBaseUtils	1.4.0	R system library		https://git.bioconductor.org/packages/BiocBaseUtils	RELEASE_3_18	441d95a	2023-10-24
+BiocGenerics	0.48.1	R system library		https://git.bioconductor.org/packages/BiocGenerics	RELEASE_3_18	5fd6dfe	2023-10-31
+BiocManager	1.30.22	R system library	CRAN				
+BiocParallel	1.36.0	R system library		https://git.bioconductor.org/packages/BiocParallel	RELEASE_3_18	ba4ec29	2023-10-24
+Biostrings	2.70.2	R system library	Bioconductor 3.18	https://git.bioconductor.org/packages/Biostrings	RELEASE_3_18	bcd44fe	2024-01-27
+DBI	1.2.2	R system library	CRAN				
+DT	0.31	R system library	CRAN				
+DelayedArray	0.28.0	R system library		https://git.bioconductor.org/packages/DelayedArray	RELEASE_3_18	4f63877	2023-10-24
+FNN	1.1.4	R system library	CRAN				
+GenomeInfoDb	1.38.6	R system library	Bioconductor 3.18	https://git.bioconductor.org/packages/GenomeInfoDb	RELEASE_3_18	8f0cfd7	2024-02-07
+GenomeInfoDbData	1.2.11	R system library					
+GenomicRanges	1.54.1	R system library		https://git.bioconductor.org/packages/GenomicRanges	RELEASE_3_18	d3dcf9a	2023-10-27
+IRanges	2.36.0	R system library		https://git.bioconductor.org/packages/IRanges	RELEASE_3_18	1dabee3	2023-10-24
+Iso	0.0-21	R system library	CRAN				
+KEGGREST	1.42.0	R system library		https://git.bioconductor.org/packages/KEGGREST	RELEASE_3_18	2676f9d	2023-10-24
+KernSmooth	2.23-22	R system library	CRAN				
+MASS	7.3-60.0.1	R system library	CRAN				
+Matrix	1.6-5	R system library	CRAN				
+MatrixGenerics	1.14.0	R system library		https://git.bioconductor.org/packages/MatrixGenerics	RELEASE_3_18	9a52271	2023-10-24
+MatrixModels	0.5-3	R system library	CRAN				
+ModelMetrics	1.2.2.2	R system library	CRAN				
+MultiAssayExperiment	1.28.0	R system library		https://git.bioconductor.org/packages/MultiAssayExperiment	RELEASE_3_18	819acdf	2023-10-24
+ProtGenerics	1.34.0	R system library		https://git.bioconductor.org/packages/ProtGenerics	RELEASE_3_18	50328a2	2023-10-24
+R.methodsS3	1.8.2	R system library	CRAN				
+R.oo	1.26.0	R system library	CRAN				
+R.utils	2.12.3	R system library	CRAN				
+R6	2.5.1	R system library	CRAN				
+RColorBrewer	1.1-3	R system library	CRAN				
+RCurl	1.98-1.14	R system library	CRAN				
+RSQLite	2.3.4	R system library	CRAN				
+Rcpp	1.0.12	R system library	CRAN				
+RcppArmadillo	0.12.8.1.0	R system library	CRAN				
+RcppEigen	0.3.4.0.0	R system library	CRAN				
+RhpcBLASctl	0.23-42	R system library	CRAN				
+S4Arrays	1.2.0	R system library		https://git.bioconductor.org/packages/S4Arrays	RELEASE_3_18	bace321	2023-10-24
+S4Vectors	0.40.2	R system library	Bioconductor 3.18	https://git.bioconductor.org/packages/S4Vectors	RELEASE_3_18	8cd5cb3	2023-11-23
+SQUAREM	2021.1	R system library	CRAN				
+SparseArray	1.2.4	R system library	Bioconductor 3.18	https://git.bioconductor.org/packages/SparseArray	RELEASE_3_18	5ece9d3	2024-02-09
+SparseM	1.81	R system library	CRAN				
+SummarizedExperiment	1.32.0	R system library		https://git.bioconductor.org/packages/SummarizedExperiment	RELEASE_3_18	fbea511	2023-10-24
+TH.data	1.1-2	R system library	CRAN				
+XML	3.99-0.16.1	R system library	CRAN				
+XVector	0.42.0	R system library		https://git.bioconductor.org/packages/XVector	RELEASE_3_18	e2c2897	2023-10-24
+abind	1.4-5	R system library	CRAN				
+annotate	1.80.0	R system library		https://git.bioconductor.org/packages/annotate	RELEASE_3_18	45a42c3	2023-10-24
+askpass	1.2.0	R system library	CRAN				
+assertthat	0.2.1	R system library	CRAN				
+backports	1.4.1	R system library	CRAN				
+base	4.3.3	R system library					
+base64enc	0.1-3	R system library	CRAN				
+bit	4.0.5	R system library	CRAN				
+bit64	4.0.5	R system library	CRAN				
+bitops	1.0-7	R system library	CRAN				
+blob	1.2.4	R system library	CRAN				
+boot	1.3-30	R system library	CRAN				
+brew	1.0-10	R system library	CRAN				
+brio	1.1.4	R system library	CRAN				
+broom	1.0.5	R system library	CRAN				
+bslib	0.6.1	R system library	CRAN				
+caTools	1.18.2	R system library	CRAN				
+cachem	1.0.8	R system library	CRAN				
+callr	3.7.5	R system library	CRAN				
+car	3.1-2	R system library	CRAN				
+carData	3.0-5	R system library	CRAN				
+caret	6.0-94	R system library	CRAN				
+cellranger	1.1.0	R system library	CRAN				
+checkmate	2.3.1	R system library	CRAN				
+class	7.3-22	R system library	CRAN				
+cli	3.6.2	R system library	CRAN				
+clipr	0.8.0	R system library	CRAN				
+clock	0.7.0	R system library	CRAN				
+clue	0.3-65	R system library	CRAN				
+cluster	2.1.6	R system library	CRAN				
+codetools	0.2-19	R system library	CRAN				
+colorspace	2.1-0	R system library	CRAN				
+colourpicker	1.3.0	R system library	CRAN				
+commonmark	1.9.1	R system library	CRAN				
+compiler	4.3.3	R system library					
+conflicted	1.2.0	R system library	CRAN				
+conquer	1.3.3	R system library	CRAN				
+corrplot	0.92	R system library	CRAN				
+cowplot	1.1.3	R system library	CRAN				
+cpp11	0.4.7	R system library	CRAN				
+crayon	1.5.2	R system library	CRAN				
+credentials	2.0.1	R system library	CRAN				
+crosstalk	1.2.1	R system library	CRAN				
+curl	5.2.0	R system library	CRAN				
+datasets	4.3.3	R system library					
+desc	1.4.3	R system library	CRAN				
+devtools	2.4.5	R system library	CRAN				
+diagram	1.6.5	R system library	CRAN				
+diffobj	0.3.5	R system library	CRAN				
+digest	0.6.34	R system library	CRAN				
+doParallel	1.0.17	R system library	CRAN				
+downlit	0.4.3	R system library	CRAN				
+dplyr	1.1.4	R system library	CRAN				
+e1071	1.7-14	R system library	CRAN				
+edgeR	4.0.16	R system library	Bioconductor 3.18	https://git.bioconductor.org/packages/edgeR	RELEASE_3_18	1e37a9b	2024-02-18
+ellipsis	0.3.2	R system library	CRAN				
+emmeans	1.10.0	R system library	CRAN				
+estimability	1.4.1	R system library	CRAN				
+evaluate	0.23	R system library	CRAN				
+fansi	1.0.5	R system library	CRAN				
+farver	2.1.1	R system library	CRAN				
+fastmap	1.1.1	R system library	CRAN				
+fontawesome	0.5.2	R system library	CRAN				
+forcats	1.0.0	R system library	CRAN				
+foreach	1.5.2	R system library	CRAN				
+foreign	0.8-86	R system library	CRAN				
+formatR	1.14	R system library	CRAN				
+fs	1.6.3	R system library	CRAN				
+futile.logger	1.4.3	R system library	CRAN				
+futile.options	1.0.1	R system library	CRAN				
+future	1.33.1	R system library	CRAN				
+future.apply	1.11.1	R system library	CRAN				
+gdata	3.0.0	R system library	CRAN				
+genefilter	1.84.0	R system library		https://git.bioconductor.org/packages/genefilter	RELEASE_3_18	94eca03	2023-10-24
+generics	0.1.3	R system library	CRAN				
+gert	2.0.1	R system library	CRAN				
+getopt	1.20.4	R system library	CRAN				
+ggdendro	0.1.23	R system library	CRAN				
+ggfortify	0.4.16	R system library	CRAN				
+ggplot2	3.4.4	R system library	CRAN				
+ggpubr	0.6.0	R system library	CRAN				
+ggrepel	0.9.5	R system library	CRAN				
+ggridges	0.5.6	R system library	CRAN				
+ggsci	3.0.1	R system library	CRAN				
+ggsignif	0.6.4	R system library	CRAN				
+gh	1.4.0	R system library	CRAN				
+gitcreds	0.1.2	R system library	CRAN				
+globals	0.16.2	R system library	CRAN				
+glue	1.7.0	R system library	CRAN				
+gower	1.0.1	R system library	CRAN				
+gplots	3.1.3.1	R system library	CRAN				
+grDevices	4.3.3	R system library					
+graphics	4.3.3	R system library					
+grid	4.3.3	R system library					
+gridExtra	2.3	R system library	CRAN				
+gtable	0.3.4	R system library	CRAN				
+gtools	3.9.5	R system library	CRAN				
+hardhat	1.3.1	R system library	CRAN				
+haven	2.5.4	R system library	CRAN				
+highr	0.10	R system library	CRAN				
+hms	1.1.3	R system library	CRAN				
+htmltools	0.5.7	R system library	CRAN				
+htmlwidgets	1.6.4	R system library	CRAN				
+httpuv	1.6.14	R system library	CRAN				
+httr	1.4.7	R system library	CRAN				
+httr2	1.0.0	R system library	CRAN				
+igraph	1.6.0	R system library	CRAN				
+ini	0.3.1	R system library	CRAN				
+ipred	0.9-14	R system library	CRAN				
+irlba	2.3.5.1	R system library	CRAN				
+isoband	0.2.7	R system library	CRAN				
+iterators	1.0.14	R system library	CRAN				
+jquerylib	0.1.4	R system library	CRAN				
+jsonlite	1.8.8	R system library	CRAN				
+knitr	1.45	R system library	CRAN				
+labeling	0.4.3	R system library	CRAN				
+lambda.r	1.2.4	R system library	CRAN				
+later	1.3.2	R system library	CRAN				
+lattice	0.22-5	R system library	CRAN				
+lava	1.7.3	R system library	CRAN				
+lazyeval	0.2.2	R system library	CRAN				
+lifecycle	1.0.4	R system library	CRAN				
+listenv	0.9.1	R system library	CRAN				
+littler	0.3.19	R system library	CRAN				
+lme4	1.1-35.1	R system library	CRAN				
+lmerTest	3.1-3	R system library	CRAN				
+locfit	1.5-9.8	R system library	CRAN				
+lubridate	1.9.3	R system library	CRAN				
+magrittr	2.0.3	R system library	CRAN				
+maptools	1.1-8	R system library	CRAN				
+markdown	1.12	R system library	CRAN				
+matrixStats	1.2.0	R system library	CRAN				
+memoise	2.0.1	R system library	CRAN				
+methods	4.3.3	R system library					
+mgcv	1.9-1	R system library	CRAN				
+mime	0.12	R system library	CRAN				
+miniUI	0.1.1.1	R system library	CRAN				
+minqa	1.2.6	R system library	CRAN				
+multcomp	1.4-25	R system library	CRAN				
+munsell	0.5.0	R system library	CRAN				
+mvtnorm	1.2-4	R system library	CRAN				
+nlme	3.1-164	R system library	CRAN				
+nloptr	2.0.3	R system library	CRAN				
+nnet	7.3-19	R system library	CRAN				
+numDeriv	2016.8-1.1	R system library	CRAN				
+officer	0.6.4	R system library	CRAN				
+openssl	2.1.1	R system library	CRAN				
+openxlsx	4.2.5.2	R system library	CRAN				
+optparse	1.7.4	R system library	CRAN				
+pROC	1.18.5	R system library	CRAN				
+parallel	4.3.3	R system library					
+parallelly	1.37.1	R system library	CRAN				
+patchwork	1.2.0	R system library	CRAN				
+pbkrtest	0.5.2	R system library	CRAN				
+pheatmap	1.0.12	R system library	CRAN				
+pillar	1.9.0	R system library	CRAN				
+pkgKitten	0.2.3	R system library	CRAN				
+pkgbuild	1.4.3	R system library	CRAN				
+pkgconfig	2.0.3	R system library	CRAN				
+pkgdown	2.0.7	R system library	CRAN				
+pkgload	1.3.4	R system library	CRAN				
+plogr	0.2.0	R system library	CRAN				
+plotly	4.10.4	R system library	CRAN				
+plyr	1.8.9	R system library	CRAN				
+png	0.1-8	R system library	CRAN				
+polynom	1.4-1	R system library	CRAN				
+praise	1.0.0	R system library	CRAN				
+preprocessCore	1.64.0	R system library		https://git.bioconductor.org/packages/preprocessCore	RELEASE_3_18	887abd3	2023-10-24
+prettyunits	1.2.0	R system library	CRAN				
+processx	3.8.3	R system library	CRAN				
+prodlim	2023.08.28	R system library	CRAN				
+profvis	0.3.8	R system library	CRAN				
+progress	1.2.3	R system library	CRAN				
+progressr	0.14.0	R system library	CRAN				
+promises	1.2.1	R system library	CRAN				
+proxy	0.4-27	R system library	CRAN				
+ps	1.7.6	R system library	CRAN				
+purrr	1.0.2	R system library	CRAN				
+quantreg	5.97	R system library	CRAN				
+ragg	1.2.7	R system library	CRAN				
+rappdirs	0.3.3	R system library	CRAN				
+rcmdcheck	1.4.0	R system library	CRAN				
+readr	2.1.5	R system library	CRAN				
+readxl	1.4.3	R system library	CRAN				
+recipes	1.0.9	R system library	CRAN				
+rematch	2.0.0	R system library	CRAN				
+rematch2	2.1.2	R system library	CRAN				
+remotes	2.4.2.1	R system library	CRAN				
+reshape2	1.4.4	R system library	CRAN				
+rio	1.0.1	R system library	CRAN				
+rlang	1.1.3	R system library	CRAN				
+rmarkdown	2.25	R system library	CRAN				
+roxygen2	7.3.1	R system library	CRAN				
+rpart	4.1.23	R system library	CRAN				
+rprojroot	2.0.4	R system library	CRAN				
+rstatix	0.7.2	R system library	CRAN				
+rstudioapi	0.15.0	R system library	CRAN				
+rversions	2.1.2	R system library	CRAN				
+sandwich	3.1-0	R system library	CRAN				
+sass	0.4.8	R system library	CRAN				
+scales	1.3.0	R system library	CRAN				
+sessioninfo	1.2.2	R system library	CRAN				
+shape	1.4.6	R system library	CRAN				
+shiny	1.8.0	R system library	CRAN				
+shinyjs	2.1.0	R system library	CRAN				
+snow	0.4-4	R system library	CRAN				
+sourcetools	0.1.7-1	R system library	CRAN				
+sp	2.1-2	R system library	CRAN				
+splines	4.3.3	R system library					
+statmod	1.5.0	R system library	CRAN				
+stats	4.3.3	R system library					
+stats4	4.3.3	R system library					
+stringi	1.8.3	R system library	CRAN				
+stringr	1.5.1	R system library	CRAN				
+survival	3.5-8	R system library	CRAN				
+sva	3.50.0	R system library		https://git.bioconductor.org/packages/sva	RELEASE_3_18	caeb008	2023-10-24
+sys	3.4.2	R system library	CRAN				
+systemfonts	1.0.5	R system library	CRAN				
+tcltk	4.3.3	R system library					
+testthat	3.2.1	R system library	CRAN				
+textshaping	0.3.7	R system library	CRAN				
+tibble	3.2.1	R system library	CRAN				
+tidyr	1.3.1	R system library	CRAN				
+tidyselect	1.2.0	R system library	CRAN				
+timeDate	4032.109	R system library	CRAN				
+timechange	0.3.0	R system library	CRAN				
+tinytex	0.49	R system library	CRAN				
+tools	4.3.3	R system library					
+truncnorm	1.0-9	R system library	CRAN				
+tzdb	0.4.0	R system library	CRAN				
+urlchecker	1.0.1	R system library	CRAN				
+usethis	2.2.2	R system library	CRAN				
+utf8	1.2.4	R system library	CRAN				
+utils	4.3.3	R system library					
+uuid	1.2-0	R system library	CRAN				
+vctrs	0.6.5	R system library	CRAN				
+viridisLite	0.4.2	R system library	CRAN				
+vroom	1.6.5	R system library	CRAN				
+waldo	0.5.2	R system library	CRAN				
+whisker	0.4.1	R system library	CRAN				
+withr	2.5.0	R system library	CRAN				
+writexl	1.5.0	R system library	CRAN				
+xfun	0.41	R system library	CRAN				
+xml2	1.3.6	R system library	CRAN				
+xopen	1.0.0	R system library	CRAN				
+xtable	1.8-4	R system library	CRAN				
+yaml	2.3.8	R system library	CRAN				
+zip	2.3.1	R system library	CRAN				
+zlibbioc	1.48.0	R system library		https://git.bioconductor.org/packages/zlibbioc	RELEASE_3_18	4372c9c	2023-10-24
+zoo	1.8-12	R system library	CRAN				
+MSstats	4.22.0	analysis library					
+MSstatsConvert	1.24.0	analysis library					
+MSstatsPTM	2.16.0	analysis library					
+MSstatsTMT	2.22.0	analysis library					
+MsCoreUtils	1.14.1	analysis library					
+QFeatures	1.12.0	analysis library					
+data.table	1.18.99	analysis library					
+limma	4.0.0	analysis library					
+marray	1.80.0	analysis library					
+matter	2.16.0	analysis library					
+msqrob2	1.22.0	analysis library					
+prolfqua	1.9.5	analysis library					
