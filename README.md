@@ -15,7 +15,7 @@ mapped to their scripts in the index below.
 
 | Folder | Content |
 |---|---|
-| `environment/` | `setup_system.sh` and `build_lib.sh`, which rebuild the R environment of the article; `current_releases_library.tsv`, the sources (repository, branch, commit) of the packages built from source; `sessionInfo.txt`; `input_checksums.tsv`, the SHA-256 checksums of the input files of the four studies |
+| `environment/` | `setup_system.sh` and `build_lib.sh`, which rebuild the R environment of the article; `current_releases_library.tsv`, the sources (repository, branch, commit) of the packages built from source; `sessionInfo.txt`; `library_lock.tsv`, the version, source repository and, for the packages built from source, the commit of each of the 309 R packages of the environment (12 in the analysis library, 297 in the R system library); `input_checksums.tsv`, the SHA-256 checksums of the input files of the four studies |
 | `simulations/` | simulations that are not in `inst/benchmark` of the package |
 | `real_data/` | spike-in, Atg16l1, yeast and rat analyses |
 | `tables/` | from result files to the tables of the article and of the Supporting Information |
@@ -93,7 +93,7 @@ archived at Zenodo with the release of this repository.
 | Figure 4 | `figures/fig4_realistic.py` (reads `realistic_ratio_by_setting.tsv`) | `additional_checks/realistic_ratio_sims.R` (540 datasets with the variances of real data; per-site model and the two unpaired models), `realistic_ratio_summary.R`; the eight analyses on 40 of these datasets: `realistic_ratio_all_analyses.R` (Table S13, sheets `realistic_*`) |
 | Figure 5 | `figures/fig5_error_control.py` (reads Tables S5 and S11) | `real_data/yeast_prepare.R`, `yeast_holdout.R`, `yeast_summary.R`, `motrpac_prepare.R`, `motrpac_models.R`; `tables/add_slow_analyses.py` |
 | Figure 6 | `figures/fig6_levels.py` (reads Table S13) | package: `run_fdr_levels.R` (seeds 1 to 20) and `two_variances/run_fdr_levels_more_seeds.R` (seeds 21 to 40); `simulations/summarise_fdr_levels.R`, `tables/levels_summary.R`, `two_variances/levels_merge_hetero.R`, `tables/add_levels_extra.py`; `real_data/levels_yeast.R`, `levels_motrpac.R` |
-| Figure 7 | `figures/fig7_interface.py` | screenshots of the example dataset of the package (simulated with the variances of real datasets by `inst/scripts/make_example_dataset.R` of the package) by `figures/interface_example/shots.py` |
+| Figure 7 | `figures/fig7_interface.py` (panel B: an excerpt of the pairing advice, from the place of the median to the two options) | screenshots made by `figures/interface_example/shots.py` on the example dataset of the package (simulated with the variances of real datasets by `inst/scripts/make_example_dataset.R` of the package) by `figures/interface_example/shots.py` |
 | Graphical abstract | `figures/fig_toc.py` | band: Table S11, sheet `correlation_14_datasets`; logo: `man/figures/logo.png` of the package |
 | Table 1 | text of the article | |
 | Table 2 | `tables/table2_article.py` (reads Table S13) | sheets `levels_sims_real_range`, `levels_extra_real_range`, `by_setting`, `corrected_views` and `corrected_by_setting` |
@@ -206,6 +206,12 @@ analyses `two_variances_welch,two_variances_min` (defined in `real_data/yeast_fu
 | `threshold_per_dataset.R` | the two thresholds of each of the 14 datasets: Eq. 10, and the same threshold with the degrees of freedom of Eq. 11 at the median variance ratio (Figure 3, Supplementary Note 4, Table S11 sheet `threshold_per_dataset`) |
 | `mixed_model_and_r_checks.R` | p-values of a mixed model fitted to each site against the paired and pooled tests on sites without usage change, with a check against lme4 (Supplementary Note 1), and median of the estimates of the effective correlation (Supplementary Note 4) |
 | `add_sheets_thresholds_mixed_model.py` | writes these results and the benchmark summary into Tables S11 and S13 |
+| `power_crossing.R` | power of the paired and of the unpaired test for one site with complete pairs, by size of the change, without moderation and with four prior degrees of freedom: correlation at which the two power curves cross, against the threshold of Eq. 10 (Supplementary Note 1; Table S13, sheet `power_crossing`) |
+| `assumption_sims.R`, `assumption_summary.R` | 660 datasets with the variances of real data that break the assumptions of the theory: unbalanced design (three against five samples), site variance or within-sample correlation that differ between conditions, heavy-tailed, skewed or contaminated noise; per-site model and the two unpaired models (Supplementary Note 3; Table S13, sheet `assumption_sims`) |
+| `conditional_fdp.py` | mean FDP over all datasets, over the datasets with at least one significant site, and pooled over datasets, from the per-dataset sheets of Table S13 (Supplementary Note 3; Table S13, sheet `conditional_fdp`) |
+| `protein_coefficient_selection.R` | median protein coefficient of the rat datasets and of the simulated data of `protein_coefficient_estimator_check.R` with six rules for selecting the proteins (Supplementary Note 5; Table S11, sheet `protein_coefficient_selection`) |
+| `partial_pooling_sims.R`, `partial_pooling_summary.R` | partial pooling (moderated site and protein variances, site-protein correlation shrunk towards its mean over sites) with three choices of degrees of freedom, against the per-site and unpaired models, on 180 datasets with the variances of real data (Supplementary Note 1; Table S13, sheet `partial_pooling`) |
+| `add_sheets_assumptions_power.py` | writes these results into Tables S13 and S11 |
 
 `data/prophosqua_check/results_installed/` holds the summaries returned by `supplement/prophosqua_official.R`
 (model-first) and `supplement/prophosqua_correct_first_official.R` (correct-first) on an unmodified installation of
